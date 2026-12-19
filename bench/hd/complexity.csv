@@ -1,0 +1,5 @@
+file,functions,if,loops,cases,logical,decisions,body_tokens,validation_calls
+decoder.go,24,22,15,4,5,46,2196,16
+entropy.go,10,6,6,4,0,16,891,13
+tiles.go,23,15,11,0,1,27,2882,3
+tables.go,0,0,0,0,0,0,0,0

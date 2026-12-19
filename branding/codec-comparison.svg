@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="310" viewBox="0 0 960 310"
+     role="img" aria-labelledby="title desc" font-family="Arial, Liberation Sans, sans-serif" fill="#191931">
+  <title id="title">File size and single-worker decode time for 24 HD excerpts</title>
+  <desc id="desc">Total megabytes and mean milliseconds per frame. VP9 12.24 and 3.68, H.264 13.10 and 3.74, Pata 17.49 and 3.33, MPEG-1 20.45 and 1.18, MPEG-2 20.70 and 1.22.</desc>
+  <!-- bench/overview/summary.csv, height=all, workers=1. Pata uses the "pata" rows.
+       Bars start at zero. Left scale 12 px/MB, right scale 56 px/ms. -->
+  <rect width="960" height="310" rx="18" fill="#fffcf5"/>
+  <path d="M0 18Q0 0 18 0H942Q960 0 960 18V59H0Z" fill="#191931"/>
+  <g fill="#fffcf5" font-weight="bold" font-size="24">
+    <text x="24" y="39">Codec</text>
+    <text x="185" y="39">Total size</text>
+    <text x="574" y="39">Mean decode time / frame</text>
+  </g>
+  <rect x="9" y="158" width="942" height="46" rx="9" fill="#ffedb2"/>
+  <path d="M185 71V291M574 71V291" stroke="#bcb9c5" stroke-width="2"/>
+  <g fill="#70e8d1" stroke="#191931" stroke-width="2">
+    <rect x="185" y="80" width="146.86" height="18" rx="5"/>
+    <rect x="185" y="126" width="157.25" height="18" rx="5"/>
+    <rect x="185" y="172" width="209.88" height="18" rx="5" fill="#ffd355"/>
+    <rect x="185" y="218" width="245.36" height="18" rx="5"/>
+    <rect x="185" y="264" width="248.44" height="18" rx="5"/>
+    <g fill="#bdb5ef">
+      <rect x="574" y="80" width="205.88" height="18" rx="5"/>
+      <rect x="574" y="126" width="209.58" height="18" rx="5"/>
+      <rect x="574" y="172" width="186.59" height="18" rx="5" fill="#ffd355"/>
+      <rect x="574" y="218" width="66.14" height="18" rx="5"/>
+      <rect x="574" y="264" width="68.21" height="18" rx="5"/>
+    </g>
+  </g>
+  <g font-size="24">
+    <g transform="translate(0 97)"><text x="24">VP9</text><text x="345">12.24 MB</text><text x="794">3.68 ms</text></g>
+    <g transform="translate(0 143)"><text x="24">H.264</text><text x="355">13.10 MB</text><text x="797">3.74 ms</text></g>
+    <g transform="translate(0 189)" font-weight="bold"><text x="24">Pata</text><text x="408">17.49 MB</text><text x="774">3.33 ms</text></g>
+    <g transform="translate(0 235)"><text x="24">MPEG-1</text><text x="444">20.45 MB</text><text x="654">1.18 ms</text></g>
+    <g transform="translate(0 281)"><text x="24">MPEG-2</text><text x="447">20.70 MB</text><text x="656">1.22 ms</text></g>
+  </g>
+</svg>

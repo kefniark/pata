@@ -1,0 +1,8 @@
+{
+  "name": "pata-pixijs-sample",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pixi.js": "8.24.0"
+  }
+}

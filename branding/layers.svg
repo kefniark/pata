@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="216" viewBox="0 0 960 216" role="img" aria-labelledby="title desc">
+  <title id="title">Drawing transparent video between game layers</title>
+  <desc id="desc">The game draws mountains, a Pata video of a shooting star, then pine trees. The star passes behind the trees and in front of the peaks.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#302960"/><stop offset=".56" stop-color="#9469ba"/><stop offset="1" stop-color="#ff9284"/>
+    </linearGradient>
+    <linearGradient id="trail" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#ffda55"/><stop offset=".52" stop-color="#ff725e"/><stop offset="1" stop-color="#fc5885" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="alpha" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#fff"/>
+      <path d="M0 0h12v12H0zm12 12h12v12H12z" fill="#dddceb"/>
+    </pattern>
+    <clipPath id="frame"><rect width="198" height="132" rx="12"/></clipPath>
+    <rect id="border" width="198" height="132" rx="12" fill="none" stroke="#191931" stroke-width="3"/>
+    <g id="mountains">
+      <rect width="198" height="132" fill="url(#sky)"/>
+      <path d="M40 13a17 17 0 1 0 16 26A19 19 0 0 1 40 13" fill="#fff3d9"/>
+      <path d="M15 21h3m50 15h3m17-22h3m26 18h3m32 1h3m25-17h3M11 54h3m39 4h3m46-10h3m67 4h3"
+            stroke="#ffe9c4" stroke-width="3"/>
+      <path d="M0 87 39 64 59 75 99 49 145 86 182 63 198 70V132H0" fill="#53519b"/>
+      <path d="m99 49 25 20-15-5-5 8-9-10-18 1zM39 64 55 73 42 70 37 76 27 71Z" fill="#bdb5ef"/>
+      <path d="M0 96 26 89 60 99 83 82 103 93 141 64 198 103V132H0" fill="#2c637e"/>
+      <path d="m141 64 35 24-24-8-7 7-8-11-13 1Z" fill="#70e8d1"/>
+      <path d="M0 101 54 113 99 106 148 96 198 90V132H0" fill="#203b56"/>
+    </g>
+    <path id="spark" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10" fill="#fff4af" stroke="#f59437" stroke-width="1.5"/>
+    <g id="video">
+      <path d="M64 74Q110 37 199 0L154 30 196 16Q139 50 83 81Z" fill="url(#trail)"/>
+      <path d="M74 74Q117 44 164 28L84 76Z" fill="#fff6bf"/>
+      <path d="M75 52 83 67 101 69 88 82 91 100 75 91 59 100 62 82 49 69 67 67Z"
+            fill="#ffd555" stroke="#f77b42" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M75 63 79 72 89 73 82 80 83 89 75 84 67 89 68 80 61 73 71 72Z" fill="#fff9d9"/>
+      <use xlink:href="#spark" x="43" y="87"/>
+      <use xlink:href="#spark" x="115" y="72"/>
+      <use xlink:href="#spark" x="130" y="22"/>
+      <use xlink:href="#spark" transform="translate(92 42) scale(.66)"/>
+      <use xlink:href="#spark" transform="translate(131 61) scale(.6)"/>
+    </g>
+    <path id="pine" d="M0 0-15 32-8 30-23 57-12 54-30 85-5 80V98H5V80L30 85 12 54 23 57 8 30 15 32Z"/>
+    <g id="trees" fill="#191931">
+      <g fill="#18505a">
+        <use xlink:href="#pine" transform="translate(5 49) scale(.82)"/>
+        <use xlink:href="#pine" transform="translate(53 61) scale(.72)"/>
+        <use xlink:href="#pine" transform="translate(143 82) scale(.49)"/>
+        <use xlink:href="#pine" transform="translate(195 27)"/>
+      </g>
+      <use xlink:href="#pine" transform="translate(24 42) scale(.92)"/>
+      <use xlink:href="#pine" transform="translate(65 90) scale(.48)"/>
+      <use xlink:href="#pine" transform="translate(172 46) scale(.85)"/>
+      <path d="M0 104Q68 118 95 122Q153 118 198 96V132H0Z"/>
+    </g>
+    <path id="plus" d="M-9 0H9M0-9V9"/>
+  </defs>
+  <rect width="960" height="216" rx="18" fill="#fffcf5"/>
+  <g transform="translate(18 20)">
+    <g clip-path="url(#frame)"><use xlink:href="#mountains"/></g>
+    <use xlink:href="#border"/>
+    <g transform="translate(242)">
+      <g clip-path="url(#frame)"><rect width="198" height="132" fill="url(#alpha)"/><use xlink:href="#video"/></g>
+      <use xlink:href="#border"/>
+    </g>
+    <g transform="translate(484)">
+      <g clip-path="url(#frame)"><rect width="198" height="132" fill="url(#alpha)"/><use xlink:href="#trees"/></g>
+      <use xlink:href="#border"/>
+    </g>
+    <g transform="translate(726)">
+      <g clip-path="url(#frame)">
+        <use xlink:href="#mountains"/><use xlink:href="#video"/><use xlink:href="#trees"/>
+      </g>
+      <use xlink:href="#border"/>
+    </g>
+    <g stroke="#191931" stroke-width="5" stroke-linecap="round">
+      <use xlink:href="#plus" x="220" y="66"/><use xlink:href="#plus" x="462" y="66"/>
+      <path d="M695 61h18m-18 10h18"/>
+    </g>
+    <g font-family="Arial, Liberation Sans, sans-serif" font-weight="bold" font-size="25" fill="#191931" text-anchor="middle">
+      <text x="99" y="173">Background</text><text x="341" y="173" fill="#007974">Pata video</text>
+      <text x="583" y="173">Foreground</text><text x="825" y="173">In game</text>
+    </g>
+  </g>
+</svg>

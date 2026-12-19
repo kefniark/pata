@@ -1,0 +1,35 @@
+Duration: 25.74s, Total samples = 25.34s (98.43%)
+Showing nodes accounting for 22.16s, 87.45% of 25.34s total
+Dropped 25 nodes (cum <= 0.13s)
+Showing top 30 nodes out of 58
+      flat  flat%   sum%        cum   cum%
+     3.31s 13.06% 13.06%      3.66s 14.44%  github.com/kefniark/pata.(*reader).bit
+     2.38s  9.39% 22.45%      6.94s 27.39%  github.com/kefniark/pata.add8@simd128
+     2.13s  8.41% 30.86%      9.16s 36.15%  github.com/kefniark/pata.(*reader).coefficients
+     1.53s  6.04% 36.90%     18.84s 74.35%  github.com/kefniark/pata.tile.residual
+     1.31s  5.17% 42.07%      2.06s  8.13%  github.com/kefniark/pata.sampleRow@simd128 (inline)
+     1.02s  4.03% 46.09%      4.41s 17.40%  github.com/kefniark/pata.(*reader).nonzero
+     0.90s  3.55% 49.64%      0.90s  3.55%  github.com/kefniark/pata.lookup (inline)
+     0.83s  3.28% 52.92%      2.89s 11.40%  github.com/kefniark/pata.predictPixels@simd128
+     0.80s  3.16% 56.08%      0.81s  3.20%  github.com/kefniark/pata.(*reader).refill (inline)
+     0.77s  3.04% 59.12%      4.29s 16.93%  github.com/kefniark/pata.tile.render
+     0.69s  2.72% 61.84%      2.62s 10.34%  github.com/kefniark/pata.inverse8@simd128
+     0.59s  2.33% 64.17%      0.59s  2.33%  simd/internal/bridge.Uint8x16.Average (inline)
+     0.54s  2.13% 66.30%      1.80s  7.10%  github.com/kefniark/pata.(*reader).symbol
+     0.51s  2.01% 68.31%      0.51s  2.01%  simd/internal/bridge.Float32x4.Mul (inline)
+     0.43s  1.70% 70.01%      0.44s  1.74%  github.com/kefniark/pata.blockSpec.neighbors (inline)
+     0.43s  1.70% 71.70%      0.43s  1.70%  simd/internal/bridge.Float32x4.Add (inline)
+     0.41s  1.62% 73.32%      0.41s  1.62%  runtime.memmove
+     0.38s  1.50% 74.82%      0.38s  1.50%  github.com/kefniark/pata.tile.ref
+     0.38s  1.50% 76.32%      0.38s  1.50%  simd/internal/bridge.Float32x4.Sub (inline)
+     0.35s  1.38% 77.70%      0.35s  1.38%  github.com/kefniark/pata.band (inline)
+     0.33s  1.30% 79.01%      0.46s  1.82%  github.com/kefniark/pata.(*reader).raw (inline)
+     0.31s  1.22% 80.23%      0.31s  1.22%  github.com/kefniark/pata.gapModel (inline)
+     0.27s  1.07% 81.29%      0.27s  1.07%  crypto/internal/fips140/sha256.blockSHANI
+     0.25s  0.99% 82.28%      0.25s  0.99%  simd/internal/bridge.Uint32x4.Or (inline)
+     0.24s  0.95% 83.23%      0.24s  0.95%  github.com/kefniark/pata.scanDensity (inline)
+     0.22s  0.87% 84.10%      5.61s 22.14%  github.com/kefniark/pata.tile.predict
+     0.22s  0.87% 84.96%      0.22s  0.87%  simd/internal/bridge.Uint32x4.ShiftAllRight (inline)
+     0.21s  0.83% 85.79%      0.82s  3.24%  github.com/kefniark/pata.addColumn@simd128 (inline)
+     0.21s  0.83% 86.62%     25.07s 98.93%  github.com/kefniark/pata.bandTask.decode
+     0.21s  0.83% 87.45%      3.10s 12.23%  github.com/kefniark/pata.predictPixels

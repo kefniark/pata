@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <PataRuntime Condition="'$(PataRuntime)' == ''">$(RuntimeIdentifier)</PataRuntime>
+    <PataRuntime Condition="'$(PataRuntime)' == ''">$(NETCoreSdkRuntimeIdentifier)</PataRuntime>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Pata.cs" />
+    <None Include="../../bench/runs/native/$(PataRuntime)/*" Link="%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

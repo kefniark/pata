@@ -1,0 +1,8 @@
+file,functions,if,loops,cases,logical,decisions,body_tokens,validation_calls
+bench/layout/_codec/decode.go,19,18,11,4,4,37,1826,16
+alpha.go,1,3,4,4,0,11,374,10
+bench/layout/_codec/entropy.go,6,4,1,0,0,5,368,2
+bench/layout/_codec/tiles.go,22,15,6,0,2,23,1724,3
+bench/layout/_codec/pixels.go,5,4,8,0,0,12,1450,0
+bench/layout/_codec/tables.go,0,0,0,0,0,0,0,0
+bench/layout/_codec/book.go,3,0,1,0,0,1,179,1

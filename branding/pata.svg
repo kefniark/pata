@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1260 360" width="1260" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">Pata パタッ — A small video codec for games.</title>
+  <desc id="desc">A smiling stack of film frames in red boots runs beside the Pata wordmark.</desc>
+  <defs>
+    <path id="star" d="M0-23Q4-4 19 0Q4 4 0 23Q-4 4-19 0Q-4-4 0-23"/>
+    <path id="a" fill-rule="evenodd" d="M95 15Q102 2 121 3Q143 4 143 27V112Q143 134 118 134Q100 134 94 121
+      C62 152 0 133 0 70C0 14 52-18 95 15ZM91 68C91 35 51 39 51 70C51 102 91 101 91 68Z"/>
+    <g id="type">
+      <path fill-rule="evenodd" d="M0 151V34Q0 7 29 5Q53 2 76 3C127 4 149 31 149 67C149 111 115 136 58 133V151
+        Q58 177 28 177Q0 177 0 151ZM58 48V91C80 94 100 86 100 67Q100 45 58 48Z"/>
+      <use xlink:href="#a" x="150" y="43"/>
+      <path d="M322 48V32Q322 9 349 9Q376 9 376 32V48H393Q414 48 414 69Q414 90 393 90H376V115
+        Q376 136 396 129Q413 124 417 148Q420 172 391 177Q322 187 322 124V90H318Q300 90 300 69Q300 48 318 48Z"/>
+      <use xlink:href="#a" x="421" y="43"/>
+    </g>
+    <g id="pupil">
+      <ellipse rx="19" ry="25" fill="#fff4df" stroke-width="4"/>
+      <ellipse cx="3" cy="1" rx="14" ry="20" fill="#131127" stroke="none"/>
+      <circle cy="-6" cx="-1" r="5.5" fill="white" stroke="none"/>
+    </g>
+    <g id="foot">
+      <path fill="#fa605c" d="M-10-9L-13 8Q-34 6-35 21Q-34 31-13 31H3Q13 31 13 19V-8Z"/>
+      <path d="M-24 17l6-1" stroke="#ffb787" stroke-width="5"/>
+    </g>
+
+    <g id="glove">
+      <path fill="#fff3d9" d="M-7-5Q-10-32 2-30Q9-29 8-17Q15-33 22-26Q26-22 19-10Q34-22 35-11Q36-7 27 1Q39 0 36 8Q32 15 16 17Q-3 20-7 4Z"/>
+      <path fill="#ffd355" d="M-14-9Q-6-12-1-6L0 13Q-2 20-13 17Z"/>
+    </g>
+    <g id="sprockets" stroke="none" fill="#191931">
+      <rect width="17" height="9" rx="3"/><rect x="30" width="17" height="9" rx="3"/>
+      <rect x="60" width="17" height="9" rx="3"/><rect x="90" width="17" height="9" rx="3"/>
+      <rect x="120" width="17" height="9" rx="3"/>
+    </g>
+  </defs>
+  <rect width="1260" height="360" rx="24" fill="#191931"/>
+  <g fill="#ffd355">
+    <use xlink:href="#star" transform="translate(52 102) scale(.7)"/>
+    <use xlink:href="#star" transform="translate(701 269) scale(.8)"/>
+    <use xlink:href="#star" transform="translate(1177 59)"/>
+  </g>
+  <g fill="#70e8d1">
+    <use xlink:href="#star" transform="translate(696 68)"/>
+    <use xlink:href="#star" transform="translate(1180 277) scale(.7)"/>
+    <circle cx="676" cy="89" r="4"/><circle cx="1200" cy="256" r="5"/>
+  </g>
+  <g transform="translate(107 59) skewX(-8) scale(.96 1)">
+    <use xlink:href="#type" y="10" fill="#1ab6b1"/>
+    <use xlink:href="#type" fill="#fff3d9"/>
+  </g>
+  <g stroke="#ffd355" transform="translate(505 52) rotate(-7)">
+    <g id="kana" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="8" d="M9 8Q6 20-4 30M24 8Q33 17 36 30M60 3Q55 15 46 21M59 8H79Q74 29 52 36M59 19L68 25M93 17L95 24M104 14L106 21M120 16Q116 32 100 37"/>
+      <circle cx="36" cy="1" r="5" stroke-width="4"/>
+    </g>
+  </g>
+  <text x="89" y="303" textLength="530" lengthAdjust="spacingAndGlyphs"
+        font-family="Trebuchet MS, DejaVu Sans, sans-serif" font-size="33" font-weight="bold"
+        fill="#fff3d9">A small video codec for games.</text>
+
+  <g id="mascot" transform="translate(722 1) scale(1.24)" fill="none"
+     stroke="#131127" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <g id="runner" transform="rotate(7 190 164)">
+      <g id="rear-limbs">
+        <path d="M78 170q-15 22-28 23" stroke-width="13"/>
+        <use xlink:href="#glove" transform="translate(53 193) scale(-.8 .8) rotate(-25)"/>
+        <g transform="translate(164 211) rotate(-18)">
+          <path d="M0 0Q-12 26-34 28" stroke-width="12"/>
+          <use xlink:href="#foot" transform="translate(-36 23) rotate(48) scale(1.12)"/>
+        </g>
+      </g>
+      <g id="front-limbs">
+        <path d="M277 148q26 0 39-20" stroke-width="13"/>
+        <use xlink:href="#glove" transform="translate(319 125) scale(.88) rotate(-15)"/>
+        <g transform="translate(240 205) rotate(16)">
+          <path d="M0 0Q13 29 36 21" stroke-width="12"/>
+          <use xlink:href="#foot" transform="translate(41 10) rotate(-39) scale(-1.2 1.2)"/>
+        </g>
+      </g>
+      <g id="rear" transform="translate(-4 0) rotate(-20 160 148)">
+        <rect x="57" y="68" width="174" height="141" rx="21" fill="#f77969"/>
+        <use xlink:href="#sprockets" x="77" y="78"/><use xlink:href="#sprockets" x="77" y="190"/>
+        <path d="M70 96v30m0 11v5" stroke="#ffbeb1" stroke-width="6"/>
+      </g>
+      <g id="middle" transform="rotate(-11 160 148)">
+        <rect x="89" y="70" width="174" height="141" rx="21" fill="#beb5ee"/>
+        <use xlink:href="#sprockets" x="108" y="80"/><use xlink:href="#sprockets" x="108" y="192"/>
+        <path d="M102 94v23m0 11v5" stroke="#eee9ff" stroke-width="6"/>
+      </g>
+      <g id="front">
+        <rect x="121" y="70" width="178" height="148" rx="21" fill="#169b9e"/>
+        <rect x="121" y="70" width="178" height="141" rx="21" fill="#70e8d1"/>
+        <use xlink:href="#sprockets" x="142" y="81"/>
+        <use xlink:href="#sprockets" x="142" y="192"/>
+        <path d="M122 97h176m-176 87h176" stroke-width="3.4"/>
+        <g transform="translate(216 134) scale(.91)">
+          <g id="left-eye" transform="translate(-45 0)"><use xlink:href="#pupil"/></g>
+          <use xlink:href="#pupil" x="45"/>
+          <path d="M-20 17Q-2 24 20 17Q17 43 0 43Q-17 43-20 17" stroke-width="4" fill="#302648"/>
+          <path d="M-13 32Q0 23 13 32Q0 49-13 32" fill="#fa605c" stroke="none"/>
+          <path d="M-71 29h11m120 0h11" stroke="#fa605c" stroke-width="8"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pata · Mascot studies</title>
+<style>
+@font-face{font-family:Outfit;src:url(../../site/node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:DM;src:url(../../site/node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2);font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:28px 0 44px;background:#fffcf5;color:#191931;width:min(1150px,92%);font:16px/1.45 DM,system-ui,sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+h1{font:800 clamp(23px,3.7vw,48px)/1.1 Outfit,system-ui,sans-serif;letter-spacing:-.035em;margin:0}
+button{font:inherit;cursor:pointer;background:none;color:inherit;border:none}
+#toggle{display:flex;align-items:center;gap:8px;font-size:14px;border:2px solid #191931;border-radius:10px;padding:9px 12px;font-weight:700;background:#fff;white-space:nowrap}
+#toggle:before{content:'';width:4px;height:13px;border-inline:4px solid}
+.paused #toggle:before{height:0;width:0;border:7px solid transparent;border-left:11px solid;border-right:0}
+#toggle:hover{background:#ffd355}
+main{display:grid;gap:18px;grid-template-columns:repeat(3,1fr);margin:24px 0}
+main button{padding:0 10px 18px;display:flex;flex-direction:column;align-items:center;border-radius:24px;border:2px solid transparent}
+main button:hover{background:#fff5d9}
+main button[aria-pressed=true]{border-color:#191931;background:white;box-shadow:0 4px #191931}
+main svg{display:block;width:100%}
+strong{font:750 26px/1.25 Outfit,system-ui,sans-serif;letter-spacing:-.022em;display:flex;gap:10px;align-items:center}
+strong i{font:850 16px/29px Outfit,system-ui,sans-serif;border-radius:50%;width:29px;height:29px;background:#ece8df}
+[aria-pressed=true] i{background:#ffd355}
+small{display:block;margin-top:7px;font-size:15px;color:#53516a;max-width:256px;text-wrap:balance}
+footer{margin:32px 0 12px;color:#56526a;font-size:15px}
+footer b{color:#191931;font-size:18px}
+#banner{display:block;background:#191931;width:100%;border-radius:20px}
+#sprites{position:absolute;width:0;height:0;overflow:hidden}
+.ink{stroke:#131127;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.fine{stroke-width:3.3}
+.bob{animation:bob 2.5s ease-in-out infinite;transform-origin:190px 166px}
+.flap{animation:flap .625s ease-in-out infinite alternate;transform-origin:0px 0px}
+.page{animation:page 2.5s ease-in-out infinite;transform-origin:190px 94px}
+.blink{animation:blink 3.75s infinite;transform-origin:0 0}
+.tail{animation:tail 1.25s ease-in-out infinite alternate;transform-origin:0 0}
+.fold{animation:fold .625s ease-in-out infinite alternate;transform-origin:0 0}
+.step{animation:step .625s ease-in-out infinite alternate;transform-origin:0 0}
+.other{animation-delay:-.625s}
+.back{animation:back 1.25s ease-in-out infinite}
+.run{animation:run .625s ease-in-out infinite}
+@keyframes blink{0%,40%,47%,100%{transform:scaleY(1)}43%,44%{transform:scaleY(.1)}}
+@keyframes bob{0%,100%{transform:translateY(4px) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes flap{from{transform:rotate(12deg)}to{transform:rotate(-19deg)}}
+@keyframes page{0%,35%,100%{transform:scaleY(1)}50%{transform:scaleY(.12)}65%{transform:scaleY(1.11)}}
+@keyframes tail{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes fold{from{transform:rotate(12deg)}to{transform:rotate(-27deg) scaleY(.87)}}
+@keyframes step{from{transform:rotate(-30deg)}to{transform:rotate(26deg)}}
+@keyframes back{0%,100%{transform:translateX(-4px)}50%{transform:translateX(24px)}}
+@keyframes run{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.paused{--state:paused}
+.bob,.flap,.page,.blink,.tail,.fold,.step,.back,.run{animation-play-state:var(--state,running)}
+@media(max-width:760px){
+ main{grid-template-columns:1fr;gap:10px;margin:16px 0}main button{display:grid;grid-template-columns:48% 52%;grid-template-rows:1fr 1fr;text-align:left;padding:8px 10px 8px 0;border-radius:16px}
+ main svg{grid-row:1 / span 2;width:95%;justify-self:center}strong{align-self:end;font-size:clamp(16px,5vw,20px);gap:6px}strong i{text-align:center;font-size:14px;width:23px;line-height:23px;height:23px}
+ small{font-size:13px;align-self:start;margin-top:4px}footer{margin-top:20px;gap:6px;font-size:12px}footer b{font-size:15px}
+ #toggle{font-size:13px;padding:7px 10px}body{padding:20px 0}#banner{border-radius:11px}
+}
+</style>
+<svg id="sprites" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+<defs>
+<path id="star" d="M0-23Q4-4 19 0Q4 4 0 23Q-4 4-19 0Q-4-4 0-23"/>
+    <path id="a" fill-rule="evenodd" d="M95 15Q102 2 121 3Q143 4 143 27V112Q143 134 118 134Q100 134 94 121
+      C62 152 0 133 0 70C0 14 52-18 95 15ZM91 68C91 35 51 39 51 70C51 102 91 101 91 68Z"/>
+    <g id="type">
+      <path fill-rule="evenodd" d="M0 151V34Q0 7 29 5Q53 2 76 3C127 4 149 31 149 67C149 111 115 136 58 133V151
+        Q58 177 28 177Q0 177 0 151ZM58 48V91C80 94 100 86 100 67Q100 45 58 48Z"/>
+      <use href="#a" x="150" y="43"/>
+      <path d="M322 48V32Q322 9 349 9Q376 9 376 32V48H393Q414 48 414 69Q414 90 393 90H376V115
+        Q376 136 396 129Q413 124 417 148Q420 172 391 177Q322 187 322 124V90H318Q300 90 300 69Q300 48 318 48Z"/>
+      <use href="#a" x="421" y="43"/>
+    </g>
+    <g id="kana" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="8" d="M9 8Q6 20-4 30M24 8Q33 17 36 30M60 3Q55 15 46 21M59 8H79Q74 29 52 36M59 19L68 25M93 17L95 24M104 14L106 21M120 16Q116 32 100 37"/>
+      <circle cx="36" cy="1" r="5" stroke-width="4"/>
+    </g>
+<g id="sky">
+  <circle cx="190" cy="148" r="104" fill="#ffda62"/>
+  <path fill="none" stroke="#191931" stroke-linecap="round" stroke-width="3" d="M60 65H40m8 10H23M310 219h29m-14 9h26"/>
+  <use href="#star" transform="translate(315 55) scale(.65)" fill="#fa605c"/>
+  <use href="#star" transform="translate(60 230) scale(.7)" fill="#16bcb2"/>
+  <circle cx="331" cy="72" r="4" fill="#191931"/>
+  <ellipse cx="191" cy="270" rx="65" ry="6" fill="#ddd4c3" opacity=".64"/>
+</g>
+<g id="pupil">
+  <ellipse rx="19" ry="25" fill="#fff4df" stroke-width="4"/>
+  <ellipse cx="3" cy="1" rx="14" ry="20" fill="#131127" stroke="none"/>
+  <circle cy="-6" cx="-1" r="5.5" fill="white" stroke="none"/>
+</g>
+<g id="happy">
+  <g class="blink">
+    <use href="#pupil" x="-45"/><use href="#pupil" x="45"/>
+  </g>
+  <path d="M-20 17Q-2 24 20 17Q17 43 0 43Q-17 43-20 17" stroke-width="4" fill="#302648"/>
+  <path d="M-13 32Q0 23 13 32Q0 49-13 32" fill="#fa605c" stroke="none"/>
+  <path d="M-71 29h11m120 0h11" stroke="#fa605c" stroke-width="8"/>
+</g>
+<g id="foot">
+  <path fill="#fa605c" d="M-10-9L-13 8Q-34 6-35 21Q-34 31-13 31H3Q13 31 13 19V-8Z"/>
+  <path d="M-24 17l6-1" stroke="#ffb787" stroke-width="5"/>
+</g>
+
+<!-- A · perforated flip pad with a waving stack of paper -->
+<g id="leaf-wing">
+  <g class="flap">
+    <path fill="#bdb6f0" d="M7-8Q-20-36-65-47Q-94-55-84-27L-63-8Q-78-7-65 10Q-59 17-43 21Q-52 34-30 37Q-7 40 7 27Z"/>
+    <path d="M-63-8Q-38-7-19 10M-43 21Q-24 21-14 27" stroke-width="3"/>
+    <path d="M4 5Q-33-21-62-14Q-79-9-73 1Q-66 15-47 19Q-49 34-19 32L5 30Z" fill="#fff3d9"/>
+    <path d="M-47 19Q-30 17-19 21" class="fine"/>
+    <path d="M8 16Q-4-40-72-54Q-105-61-83-32Q-66-12-40-6Q-23-3-13 10Z" fill="#fff3d9"/>
+  </g>
+</g>
+<g id="ring">
+  <circle cy="7" r="7.5" fill="#159898" stroke="none"/>
+  <rect x="-6" width="12" y="-20" height="31" rx="6" fill="#ffd355" stroke-width="4"/>
+  <path d="M-1-14v5" stroke="#fff3d9" class="fine"/>
+</g>
+<g id="flipbook" class="ink">
+ <g class="bob"><g transform="rotate(-8 190 152)">
+  <use href="#leaf-wing" transform="translate(107 164)"/>
+  <use href="#leaf-wing" transform="translate(273 164) scale(-1 1)"/>
+  <use href="#foot" transform="translate(144 205) rotate(9)"/>
+  <use href="#foot" transform="translate(228 205) rotate(-18) scale(-1 1)"/>
+  <rect x="98" y="87" width="184" height="129" rx="16" fill="#188f99"/>
+  <rect x="102" y="85" width="176" height="121" rx="12" fill="#fff3d9"/>
+  <path d="M112 198H269" stroke="#aba2cf" stroke-width="3"/>
+  <path fill="#fa605c" d="M192 192V239L205 229 217 239V192Z" stroke-width="4"/>
+  <g class="page">
+    <path fill="#beb6ee" d="M112 95Q109 73 91 55Q166 31 246 53L268 93Z"/>
+    <path fill="#fff3d9" d="M109 94Q125 48 176 29Q251 22 291 63Q269 70 270 95Z"/>
+    <path d="M112 96Q110 75 86 64Q194 41 260 62Q278 77 274 95Z" fill="#fff3d9"/>
+    <path d="M124 81Q185 66 247 73" stroke="#b9b2df" class="fine"/>
+  </g>
+  <rect x="98" y="84" width="184" height="109" rx="14" fill="#70e8d1"/>
+  <path d="M101 175Q106 184 129 184H246Q271 184 279 168V181Q279 191 266 191H114Q100 191 101 175" fill="#32c6bb" stroke="none"/>
+  <use href="#ring" x="127" y="91"/><use href="#ring" x="169" y="91"/>
+  <use href="#ring" x="211" y="91"/><use href="#ring" x="253" y="91"/>
+  <use href="#happy" transform="translate(190 138) scale(.93)"/>
+ </g></g>
+</g>
+<!-- B · open books for wings, bookmark tail -->
+<g id="pages">
+ <g class="fold">
+  <path fill="#18999c" d="M6 35Q-37 32-93 3L-104-53Q-51-60 3 5Z"/>
+  <path fill="#c7bcef" d="M2 27Q-31 6-88 0L-99-62Q-38-53 0 2Z"/>
+  <path fill="#fff3d9" d="M0 24Q-41-10-91-11L-102-70Q-39-66 1 4Z"/>
+  <path fill="#fff3d9" d="M1 21Q-26-22-79-33L-77-91Q-21-67 3 5Z"/>
+  <path d="M-63-68Q-23-48-7-2M-84-27L-60-20" stroke="#b1a4e0" class="fine"/>
+  <path d="M-51-44l8 6" stroke="#f37963" stroke-width="5"/>
+ </g>
+</g>
+<g id="pagebird" class="ink">
+ <g class="bob"><g transform="rotate(6 190 151)">
+  <g transform="translate(167 200)"><g class="tail">
+    <path d="M10-7Q-20 54-95 36L-78 25-91 6Q-36 26-12-18Z" fill="#fa605c"/>
+    <path d="M-66 23q28 6 41-3" stroke="#ffad74" class="fine"/>
+  </g></g>
+  <use href="#pages" transform="translate(135 158)"/>
+  <use href="#pages" transform="translate(245 158) scale(-1 1)"/>
+  <path fill="#ffd355" d="M150 198Q120 223 148 236Q167 243 174 216M209 219Q212 248 235 236Q257 226 234 198"/>
+  <path fill="#169b9e" d="M105 164Q106 97 159 83Q123 44 157 50L180 65Q169 26 193 43Q204 51 206 82Q274 90 275 167Q273 227 191 228Q106 228 105 164Z"/>
+  <path fill="#70e8d1" stroke="none" d="M109 163Q109 100 164 86L164 83Q133 46 156 53L184 70Q171 29 194 48Q204 61 203 84Q270 92 272 163Q266 214 193 214Q117 215 109 163Z"/>
+  <path fill="#fff3d9" stroke="none" d="M134 207Q149 173 191 181Q237 173 253 204Q231 226 190 225Q154 225 134 207"/>
+  <path fill="#ffd355" d="M197 192v25l8-6 8 6v-26Z" stroke-width="3"/>
+  <path d="M119 171q4 6 8 8M253 177l7-9" stroke-width="4" stroke="#1aaca6"/>
+  <g transform="translate(195 137)">
+   <g class="blink"><use href="#pupil" x="-41"/><use href="#pupil" x="41"/></g>
+   <path d="M-65 28h11m108 0h11" stroke="#fa605c" stroke-width="8"/>
+   <path fill="#ff8263" d="M-21 18L0 15 21 18Q2 58-21 18Z" stroke-width="4"/>
+   <path fill="#ffd355" d="M-22 17Q-2-5 23 16Q27 21 6 26Q1 28-5 26Q-25 21-22 17Z" stroke-width="4"/>
+   <path d="M-10 14L-6 12" stroke="#fff3d9" stroke-width="3"/>
+  </g>
+ </g></g>
+</g>
+
+<!-- C · offset animation cels in a run cycle -->
+<g id="glove">
+  <path fill="#fff3d9" d="M-7-5Q-10-32 2-30Q9-29 8-17Q15-33 22-26Q26-22 19-10Q34-22 35-11Q36-7 27 1Q39 0 36 8Q32 15 16 17Q-3 20-7 4Z"/>
+  <path fill="#ffd355" d="M-14-9Q-6-12-1-6L0 13Q-2 20-13 17Z"/>
+</g>
+<g id="sprockets" stroke="none" fill="#191931">
+  <rect width="17" height="9" rx="3"/><rect x="30" width="17" height="9" rx="3"/>
+  <rect x="60" width="17" height="9" rx="3"/><rect x="90" width="17" height="9" rx="3"/>
+  <rect x="120" width="17" height="9" rx="3"/>
+</g>
+<g id="frames" class="ink">
+ <g class="run"><g transform="rotate(7 190 164)">
+  <path d="M78 170q-15 22-28 23m227-45q26 0 39-20" stroke-width="13"/>
+  <use href="#glove" transform="translate(53 193) scale(-.8 .8) rotate(-25)"/>
+  <use href="#glove" transform="translate(319 125) scale(.88) rotate(-15)"/>
+  <g transform="translate(164 203)"><g class="step">
+    <path d="M0 0Q-12 26-34 28" stroke-width="12"/>
+    <use href="#foot" transform="translate(-36 20) rotate(58) scale(1.12)"/>
+  </g></g>
+  <g transform="translate(240 202)"><g class="step other">
+    <path d="M0 0Q13 29 36 21" stroke-width="12"/>
+    <use href="#foot" transform="translate(41 10) rotate(-39) scale(-1.2 1.2)"/>
+  </g></g>
+  <g class="back"><g transform="rotate(-20 160 148)">
+    <rect x="57" y="68" width="174" height="141" rx="21" fill="#f77969"/>
+    <path d="M70 96v30m0 11v5" stroke="#ffbeb1" stroke-width="6"/>
+  </g></g>
+  <g transform="rotate(-11 160 148)">
+    <rect x="89" y="70" width="174" height="141" rx="21" fill="#beb5ee"/>
+    <path d="M102 94v23m0 11v5" stroke="#eee9ff" stroke-width="6"/>
+  </g>
+  <rect x="121" y="70" width="178" height="148" rx="21" fill="#169b9e"/>
+  <rect x="121" y="70" width="178" height="141" rx="21" fill="#70e8d1"/>
+  <use href="#sprockets" x="142" y="81"/>
+  <use href="#sprockets" x="142" y="192"/>
+  <path d="M122 97h176m-176 87h176" stroke-width="3.4"/>
+  <g transform="translate(216 134) scale(.91)">
+    <use href="#happy"/>
+  </g>
+ </g></g>
+</g>
+</defs>
+</svg>
+<header><h1>Pata mascot studies</h1><button id="toggle">Pause motion</button></header>
+<main aria-label="Choose a mascot to preview">
+  <button data-id="flipbook" aria-pressed="true">
+    <svg viewBox="0 0 380 292" aria-hidden="true"><use href="#sky"/><use href="#flipbook"/></svg>
+    <strong><i>A</i> The flipbook</strong>
+    <small>A tiny sketchbook takes flight with every turn of the page.</small>
+  </button>
+  <button data-id="pagebird" aria-pressed="false">
+    <svg viewBox="0 0 380 292" aria-hidden="true"><use href="#sky"/><use href="#pagebird"/></svg>
+    <strong><i>B</i> The paper bird</strong>
+    <small>Paper wings, a bookmark tail and a little flutter on every beat.</small>
+  </button>
+  <button data-id="frames" aria-pressed="false">
+    <svg viewBox="0 0 380 292" aria-hidden="true"><use href="#sky"/><use href="#frames"/></svg>
+    <strong><i>C</i> The frame stack</strong>
+    <small>Each step leaves a trail of colorful frames.</small>
+  </button>
+</main>
+<footer><b>README preview</b><span>Choose a character above</span></footer>
+<svg viewBox="0 0 1260 360" id="banner" role="img" aria-label="Pata with the flipbook">
+  <g fill="#ffd355">
+    <use href="#star" transform="translate(52 102) scale(.7)"/>
+    <use href="#star" transform="translate(722 269) scale(.8)"/>
+    <use href="#star" transform="translate(1177 59)"/>
+  </g>
+  <g fill="#70e8d1">
+    <use href="#star" transform="translate(711 68)"/>
+    <use href="#star" transform="translate(1180 277) scale(.7)"/>
+  </g>
+  <g transform="translate(107 59) skewX(-8) scale(.96 1)">
+    <use href="#type" y="10" fill="#1ab6b1"/>
+    <use href="#type" fill="#fff3d9"/>
+  </g>
+  <use href="#kana" stroke="#ffd355" transform="translate(505 52) rotate(-7)"/>
+  <text x="89" y="303" textLength="530" lengthAdjust="spacingAndGlyphs"
+        font-family="Trebuchet MS, DejaVu Sans, sans-serif" font-size="33" font-weight="bold"
+        fill="#fff3d9">A small video codec for games.</text>
+  <use id="chosen" href="#flipbook" transform="translate(722 1) scale(1.24)"/>
+</svg>
+<script>
+const options=document.querySelectorAll('main button')
+const toggle=document.querySelector('#toggle')
+for(const button of options) button.addEventListener('click',()=>{
+  for(const other of options) other.setAttribute('aria-pressed',other===button)
+  document.querySelector('#chosen').setAttribute('href','#'+button.dataset.id)
+  document.querySelector('#banner').setAttribute('aria-label','Pata with '+button.querySelector('strong').lastChild.textContent.trim().toLowerCase())
+})
+function pause(value){
+  document.body.classList.toggle('paused',value)
+  toggle.textContent=value?'Play motion':'Pause motion'
+}
+pause(matchMedia('(prefers-reduced-motion: reduce)').matches)
+toggle.onclick=()=>pause(!document.body.classList.contains('paused'))
+</script>
+</html>
+

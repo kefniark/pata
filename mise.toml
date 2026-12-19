@@ -1,0 +1,73 @@
+[tools]
+go = "1.27.4"
+node = "26.14.0"
+zig = "0.17.1"
+python = "3.12.12"
+dotnet = "10.0.405"
+
+[env]
+CGO_ENABLED = "0"
+GOEXPERIMENT = "simd"
+
+[tasks.build]
+run = "go build ./cmd/pata"
+
+[tasks.test]
+run = "go test ./..."
+
+[tasks.complexity]
+run = "go run ./bench/cmd/complexity"
+
+[tasks."build:native"]
+description = "Build the Zig video and audio shared library for the host or named .NET runtime IDs"
+run = "python decoders/zig/native.py"
+
+[tasks."build:csharp"]
+description = "Build the .NET Standard bindings with the host shared library"
+depends = ["build:native"]
+run = "dotnet build decoders/csharp/Pata.csproj -c Release -warnaserror -p:EnableNETAnalyzers=true"
+
+[tasks."test:csharp"]
+description = "Check .NET video, alpha, audio, seeking and managed allocations"
+depends = ["build:csharp"]
+run = "dotnet run --project decoders/csharp/tests -c Release"
+
+[tasks."sample:ebiten"]
+description = "Run the pure Go Ebitengine sample"
+run = "go -C samples/ebiten run ."
+
+[tasks."sample:pixijs:build"]
+description = "Build the PixiJS sample with the WebAssembly player"
+depends = ["site:decoder"]
+dir = "samples/pixijs"
+run = [
+  "npm ci --ignore-scripts --no-audit --no-fund",
+  "node build.mjs",
+]
+
+[tasks."sample:pixijs"]
+description = "Play the PixiJS sample at http://127.0.0.1:8081/"
+depends = ["sample:pixijs:build"]
+run = "python3 -m http.server 8081 --bind 127.0.0.1 --directory samples/pixijs/dist"
+
+[tasks."site:install"]
+description = "Install the Markdown renderer and fonts"
+dir = "site"
+sources = ["package.json", "package-lock.json"]
+outputs = ["node_modules/.package-lock.json"]
+run = "npm ci --ignore-scripts --no-audit --no-fund"
+
+[tasks."site:decoder"]
+description = "Build the Zig player for the browser demo"
+run = "sh decoders/zig/build.sh"
+
+[tasks."site:build"]
+description = "Generate the Pata website in site/dist"
+depends = ["site:install", "site:decoder"]
+dir = "site"
+run = "node build.mjs"
+
+[tasks."site:serve"]
+description = "Preview Pata at http://127.0.0.1:8000/"
+depends = ["site:build"]
+run = "python3 -m http.server 8000 --bind 127.0.0.1 --directory site/dist"

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1260 360" width="1260" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">Pata パタッ — A small video codec for games.</title>
+  <desc id="desc">A winged clapperboard with googly eyes snaps its striped jaws shut.</desc>
+  <defs>
+    <path id="star" d="M0-23Q4-4 19 0Q4 4 0 23Q-4 4-19 0Q-4-4 0-23"/>
+    <path id="a" fill-rule="evenodd" d="M95 15Q102 2 121 3Q143 4 143 27V112Q143 134 118 134Q100 134 94 121
+      C62 152 0 133 0 70C0 14 52-18 95 15ZM91 68C91 35 51 39 51 70C51 102 91 101 91 68Z"/>
+    <g id="type">
+      <path fill-rule="evenodd" d="M0 151V34Q0 7 29 5Q53 2 76 3C127 4 149 31 149 67C149 111 115 136 58 133V151
+        Q58 177 28 177Q0 177 0 151ZM58 48V91C80 94 100 86 100 67Q100 45 58 48Z"/>
+      <use xlink:href="#a" x="150" y="43"/>
+      <path d="M322 48V32Q322 9 349 9Q376 9 376 32V48H393Q414 48 414 69Q414 90 393 90H376V115
+        Q376 136 396 129Q413 124 417 148Q420 172 391 177Q322 187 322 124V90H318Q300 90 300 69Q300 48 318 48Z"/>
+      <use xlink:href="#a" x="421" y="43"/>
+    </g>
+    <g id="wing" stroke="#100f24" stroke-width="7" stroke-linejoin="round">
+      <path fill="#bdb5ef" d="M14 75C-10 14-100-16-111 5Q-120 22-83 53C-123 54-108 93-69 101C-91 118-37 158 15 123Z"/>
+      <path fill="#fff3d9" stroke="none" d="M8 76C-14 23-99-11-107 7Q-115 20-69 56Q-132 52-59 99Q-72 111-45 115Q-10 122 9 105Z"/>
+      <path fill="none" stroke-width="5" d="M-84 53Q-64 55-47 71M-71 101Q-50 104-33 99"/>
+    </g>
+    <g id="eye" fill="#100f24">
+      <ellipse rx="28" ry="36" fill="#fff3d9"/>
+      <ellipse cx="5" cy="2" rx="20" ry="28" stroke="none"/>
+      <circle cx="-2" cy="-8" r="8" fill="white" stroke="none"/>
+    </g>
+  </defs>
+  <rect width="1260" height="360" rx="24" fill="#191931"/>
+  <g fill="#ffd355">
+    <use xlink:href="#star" transform="translate(52 102) scale(.7)"/>
+    <use xlink:href="#star" transform="translate(701 269) scale(.8)"/>
+    <use xlink:href="#star" transform="translate(1177 59)"/>
+  </g>
+  <g fill="#70e8d1">
+    <use xlink:href="#star" transform="translate(696 68)"/>
+    <use xlink:href="#star" transform="translate(1180 277) scale(.7)"/>
+    <circle cx="676" cy="89" r="4"/><circle cx="1200" cy="256" r="5"/>
+  </g>
+  <g transform="translate(107 59) skewX(-8) scale(.96 1)">
+    <use xlink:href="#type" y="10" fill="#1ab6b1"/>
+    <use xlink:href="#type" fill="#fff3d9"/>
+  </g>
+  <g stroke="#ffd355" transform="translate(505 52) rotate(-7)">
+    <g id="kana" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="8" d="M9 8Q6 20-4 30M24 8Q33 17 36 30M60 3Q55 15 46 21M59 8H79Q74 29 52 36M59 19L68 25M93 17L95 24M104 14L106 21M120 16Q116 32 100 37"/>
+      <circle cx="36" cy="1" r="5" stroke-width="4"/>
+    </g>
+  </g>
+  <text x="89" y="303" textLength="530" lengthAdjust="spacingAndGlyphs"
+        font-family="Trebuchet MS, DejaVu Sans, sans-serif" font-size="33" font-weight="bold"
+        fill="#fff3d9">A small video codec for games.</text>
+
+  <g fill="none" stroke="#59587c" stroke-width="7" stroke-linecap="round">
+    <path d="M728 156Q724 125 760 127M739 202Q754 230 783 231M1155 137Q1193 112 1214 125M1161 227Q1195 219 1204 198"/>
+  </g>
+  
+  <style>
+    .float {animation:float 1.25s ease-in-out infinite}
+    .flap {animation:flap .625s ease-in-out infinite;transform-origin:0 0}
+    .snap {animation:snap 2.5s ease-in-out infinite;transform-origin:284px 0}
+    .grin {animation:grin 2.5s ease-in-out infinite;transform-origin:284px 0}
+    .flash {animation:flash 2.5s ease-in-out infinite}
+    .shut {animation:shut 2.5s steps(1,end) infinite}
+    .kick {animation:kick 1.25s ease-in-out infinite}
+    .paused * {animation-play-state:paused}
+    @media (prefers-reduced-motion:reduce) {svg:not(.playing) * {animation-play-state:paused}}
+    @keyframes float {0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes flap {0%,100%{transform:rotate(8deg)}52%{transform:rotate(-19deg)}}
+    @keyframes kick {0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+    @keyframes snap {
+      0%,100%{transform:rotate(16deg)}
+      27%{transform:rotate(19deg)}
+      32%,36%{transform:rotate(0)}
+      43%{transform:rotate(12deg)}
+      47%,50%{transform:rotate(0)}
+      64%{transform:rotate(18deg)}
+    }
+    @keyframes grin {
+      0%,100%{transform:scaleY(1)}
+      27%{transform:scaleY(1.19)}
+      32%,36%{transform:scaleY(0)}
+      43%{transform:scaleY(.75)}
+      47%,50%{transform:scaleY(0)}
+      64%{transform:scaleY(1.12)}
+    }
+    @keyframes flash {0%,30%,40%,45%,55%,100%{opacity:0}32%,36%,47%,50%{opacity:1}}
+    @keyframes shut {0%,37%,51%{opacity:0}31%,46%{opacity:1}}
+  </style>
+  <defs>
+    <g id="bigEye" stroke="#100f24" stroke-width="7">
+      <circle r="46" fill="#70e8d1"/>
+      <circle r="39" fill="#fff3d9" stroke-width="4"/>
+      <ellipse cx="-7" cy="4" rx="21" ry="25" fill="#14132b" stroke="none"/>
+      <circle cx="-14" cy="-6" r="7" fill="white" stroke="none"/>
+      <circle cx="1" cy="12" r="3.5" fill="white" stroke="none"/>
+    </g>
+  </defs>
+  <g id="mascot" class="float">
+    <g transform="translate(838 208) rotate(-5) scale(.91)" stroke="#100f24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <!-- Pata's original wings and red boots. -->
+      <g transform="translate(19 35)"><g class="flap"><use xlink:href="#wing" y="-80"/></g></g>
+      <g transform="translate(278 35) scale(-1 1)"><g class="flap"><use xlink:href="#wing" y="-80"/></g></g>
+      <g transform="translate(69 92)">
+        <g class="kick">
+          <path fill="#fa605c" d="M-19-12L-23 20Q-57 12-62 36Q-63 50-47 51H6Q20 51 19 35V-10Z"/>
+          <path d="M-50 35Q-43 27-32 30" stroke="#ffab74"/>
+        </g>
+      </g>
+      <g transform="translate(211 90) rotate(-21) scale(-1 1)">
+        <path fill="#fa605c" d="M-19-12L-23 20Q-57 12-62 36Q-63 50-47 51H6Q20 51 19 35V-10Z"/>
+        <path d="M-50 35Q-43 27-32 30" stroke="#ffab74"/>
+      </g>
+      <!-- Slate markings and the lower jaw. -->
+      <rect width="300" height="103" rx="23" fill="#169b9e"/>
+      <rect x="4" y="6" width="292" height="82" rx="19" fill="#70e8d1" stroke="none"/>
+      <path d="M22 65H98M116 65H188M205 65H255" stroke="#189b9d" stroke-width="6"/>
+      <path d="M24 62H98M116 62H188M205 62H255" stroke="#fff3d9" stroke-width="5"/>
+      <path fill="#ffd355" transform="translate(27 10) scale(.89)" stroke-width="4.5" d="M262 44L270 58L287 60L275 72L277 88L262 81L247 88L249 72L237 60L254 58Z"/>
+      <!-- The inside of the mouth follows the hinge. -->
+      <g class="grin">
+        <path d="M26 0Q21-43 37-78L286-3L284 5Z" fill="#261d3b"/>
+        <path d="M34-4C48-43 110-34 134-14Q148-38 186-23L203-6Z" fill="#fa605c" stroke="none"/>
+        <path d="M64-19L77-20" stroke="#ffab74" stroke-width="5"/>
+        <path fill="#fff3d9" stroke-width="4" d="M34 5L48-21L67 5M111 5L126-16L148 5M190 5L204-9L227 5"/>
+      </g>
+      <rect width="300" height="42" rx="8" fill="#fff3d9"/>
+      <path d="M9 4H47L79 38H41ZM89 4H127L159 38H121ZM169 4H207L239 38H201ZM249 4H286L296 15V38H281Z" stroke="none" fill="#302648"/>
+      <!-- Both eyes ride on the moving half of the clapper. -->
+      <g class="snap">
+        <path d="M8-41Q10-69 45-73Q100-90 144-78Q208-92 274-51L290-28Z" fill="#169b9e"/>
+        <path d="M17-43Q28-68 72-69L229-64Q258-57 278-40Z" fill="#70e8d1" stroke="none"/>
+        <g transform="translate(81 -77)"><use xlink:href="#bigEye"/><circle class="shut" r="35" stroke="none" fill="#70e8d1"/><path class="shut" d="M-23 7Q-4-12 18 5" stroke-width="7"/></g>
+        <g transform="translate(191 -74) scale(.91)"><use xlink:href="#bigEye"/><circle class="shut" r="35" stroke="none" fill="#70e8d1"/><path class="shut" d="M-23 7Q-4-12 18 5" stroke-width="7"/></g>
+        <path d="M51-112L85-99M173-98Q190-112 211-106" stroke-width="9"/>
+        <path d="M25-50l10 2m201-4 9-1" stroke="#fa605c" stroke-width="9"/>
+        <path d="M10-43H291Q300-43 300-34V-8Q300 0 291 0H10Q1 0 1-8V-34Q1-43 10-43Z" fill="#fff3d9"/>
+        <path d="M42-39H80L48-4H10ZM122-39H160L128-4H90ZM202-39H240L208-4H170ZM282-39H296V-14L288-4H250Z" fill="#302648" stroke="none"/>
+        <g class="grin">
+          <path d="M49-2L61 19Q65 23 69 18L89-2M129-2L141 14Q145 17 149 13L169-2M209-2L222 9L248-2" fill="#fff3d9" stroke-width="5"/>
+          <path d="M51-3H86M131-3H166M211-3H246" stroke="#fff3d9" stroke-width="4"/>
+        </g>
+      </g>
+      <path fill="#fa605c" d="M303-33V31Q303 40 293 40H249Q228 38 246 17L286-36Q303-47 303-33Z"/>
+      <circle cx="284" cy="18" r="9" fill="#ffd355" stroke-width="5"/>
+      <path class="flash" d="M-16-15L-48-35M-1-32L-10-58M-17 4L-43 6" stroke="#ffd355" stroke-width="9"/>
+    </g>
+  </g>
+</svg>

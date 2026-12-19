@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pata · Compression review</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #132c33;
+        --mute: #536971;
+        --line: #c9d6d4;
+        --green: #05735e;
+        --rust: #b44425;
+        --card: #fff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #f4f6f3;
+        color: var(--ink);
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+        margin: 0;
+      }
+      main {
+        max-width: 1120px;
+        padding: 32px 24px 70px;
+        margin: auto;
+      }
+      header,
+      section {
+        margin-bottom: 20px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0 0 8px;
+      }
+      h1 {
+        font-size: clamp(28px, 4vw, 42px);
+        line-height: 1.15;
+        letter-spacing: -0.04em;
+      }
+      h2 {
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+      p {
+        color: var(--mute);
+      }
+      .brand {
+        font-size: 12px;
+        font-weight: 750;
+        color: var(--green);
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+      .filters,
+      .facts {
+        display: grid;
+        grid-template-columns: 1.3fr 1.2fr 1fr 0.75fr 1fr;
+        gap: 12px;
+      }
+      label {
+        font-weight: 600;
+        font-size: 13px;
+      }
+      select {
+        display: block;
+        width: 100%;
+        margin-top: 5px;
+        padding: 9px;
+        border: 1px solid #a9bbb7;
+        background: white;
+        color: inherit;
+        border-radius: 6px;
+        font: 14px system-ui;
+      }
+      .facts {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: var(--line);
+        overflow: hidden;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+      }
+      .facts div {
+        background: var(--card);
+        padding: 16px;
+        font-size: 13px;
+        color: var(--mute);
+      }
+      strong {
+        font-size: clamp(23px, 3vw, 33px);
+        font-weight: 670;
+        letter-spacing: -0.035em;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        display: block;
+      }
+      .good {
+        color: var(--green);
+      }
+      .bad {
+        color: var(--rust);
+      }
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 20px;
+      }
+      #scope {
+        border-left: 3px solid #c3a059;
+        padding: 4px 12px;
+        margin: 14px 0;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        font: 12px system-ui;
+        fill: var(--mute);
+      }
+      circle {
+        fill: var(--green);
+        opacity: 0.75;
+        cursor: pointer;
+        stroke: white;
+        stroke-width: 1;
+      }
+      circle.loss {
+        fill: var(--rust);
+      }
+      circle:hover,
+      circle:focus {
+        opacity: 1;
+        stroke: #172c33;
+        stroke-width: 2;
+      }
+      #detail {
+        background: #f2f5f3;
+        padding: 10px 14px;
+        min-height: 43px;
+        color: var(--ink);
+        border-radius: 6px;
+        margin: 6px 0;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 460px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+        font-size: 14px;
+      }
+      td,
+      th {
+        padding: 8px;
+        border-bottom: 1px solid #e3e9e5;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #ecf1ef;
+        color: #345158;
+        font-size: 12px;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      tbody tr:hover {
+        background: #f4f7f5;
+      }
+      button {
+        background: none;
+        border: none;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        padding: 0;
+      }
+      .small {
+        font-size: 13px;
+      }
+      .split {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 680px) {
+        main {
+          padding: 22px 12px;
+        }
+        .filters,
+        .facts {
+          grid-template-columns: 1fr 1fr;
+        }
+        .panel {
+          padding: 12px;
+        }
+        .facts div {
+          padding: 12px;
+        }
+        .chart {
+          overflow: auto;
+        }
+        .chart svg {
+          min-width: 310px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="brand">Pata &nbsp; / &nbsp; Compression audit</p>
+        <h1>How much space does Pata save?</h1>
+        <p>
+          Compare with MPEG-1 at matched YUV PSNR or inspect actual file sizes. Positive savings mean a smaller
+          Pata file. The target is 20% fewer total bytes at matched YUV PSNR.
+        </p>
+      </header>
+      <section class="filters">
+        <label
+          >Source<select id="source">
+            <option value="review">HD · Default encoder</option>
+            <option value="combined">HD · Wider search + table costs · 183</option>
+            <option value="combined-extra">HD · Wider search + table costs · 135</option>
+            <option value="two">HD · Two rechecks · 183</option>
+            <option value="rebuild">HD · One-pass rebuild</option>
+            <option value="reference">HD · Extended two-pass search</option>
+            <option value="hd">HD · Eight rechecks · 183</option>
+            <option value="subset">HD · Fixed 16×16 · 48</option>
+            <option value="partition">HD · Adaptive 8×8 · 48</option>
+            <option value="games-fixed">Games and sports · Fixed · 44</option>
+            <option value="games-split">Games and sports · Adaptive · 44</option>
+            <option value="raw">Default · 30 fps raw control</option>
+            <option value="paired">Default · Same clips in H.264</option>
+            <option value="archive">Old research build</option>
+          </select></label
+        >
+        <label
+          >Reference<select id="method">
+            <option value="match">Matched estimate</option>
+            <option value="actual">Measured files</option>
+          </select></label
+        >
+        <label>Category<select id="category"></select></label>
+        <label
+          >Height<select id="height">
+            <option value="0">Both</option>
+            <option value="720">720p</option>
+            <option value="1080">1080p</option>
+          </select></label
+        >
+        <label
+          >Motion quartile<select id="quartile">
+            <option value="0">All levels</option>
+            <option value="1">Q1 · Lowest</option>
+            <option value="2">Q2</option>
+            <option value="3">Q3</option>
+            <option value="4">Q4 · Highest</option>
+          </select></label
+        >
+      </section>
+      <p id="scope"></p>
+      <section class="facts">
+        <div>Total bytes saved<strong id="total"></strong><span id="sizes"></span></div>
+        <div>Median clip saving<strong id="median"></strong>Equal weight per clip</div>
+        <div>Smaller Pata files<strong id="wins"></strong><span id="matched"></span></div>
+        <div>Reached 20%<strong id="goal"></strong><span id="quality"></span></div>
+      </section>
+      <p id="gap" hidden></p>
+      <p id="change" hidden></p>
+      <section class="panel">
+        <div class="split">
+          <h2>Which clips drive the total?</h2>
+          <p class="small">Each dot is one excerpt. Select it for details.</p>
+        </div>
+        <div class="chart">
+          <svg
+            id="plot"
+            viewBox="0 0 980 300"
+            role="img"
+            aria-label="Per-clip percentage saved against MPEG-1 file size on a log scale"
+          ></svg>
+        </div>
+        <p id="detail"></p>
+        <p id="caption" class="small"></p>
+      </section>
+      <section class="panel">
+        <h2>Clip measurements</h2>
+        <p class="small">
+          Sort by a column heading. The default order puts the largest byte increases first. Unmatched clips show
+          a dash.
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr id="fields"></tr>
+            </thead>
+            <tbody id="table"></tbody>
+          </table>
+        </div>
+      </section>
+      <p class="small">
+        The HD runs use YouTube-UGC H.264 CRF 10 samples at 30 fps. The default encoder’s raw control uses
+        matched uncompressed source windows. The archive contains different material and an earlier encoder.
+        Differences between these sets do not isolate a codec change.
+      </p>
+      <p class="small">
+        Motion quartiles use all 183 HD review cases. Motion is the mean frame-to-frame RMS change in a 64 × 36
+        grayscale preview of the whole H.264 source. Raw fps comes from paired Matroska headers. File sizes
+        include group headers. PSNR alone cannot establish visual equivalence.
+      </p>
+    </main>
+    <script>
+      const target = 20;
+      const data = __REVIEW_ROWS__;
+      const $ = (id) => document.getElementById(id),
+        rawIDs = new Set(data.filter((r) => r[0] === "raw").map((r) => r[1]));
+      const partitionIDs = new Set(data.filter((r) => r[0] === "partition").map((r) => r[1]));
+      const controls = new Map(data.filter((r) => r[0] === "two").map((r) => [r[1], r]));
+      const ranked = data.filter((r) => r[0] === "review").sort((a, b) => a[10] - b[10]);
+      const quartiles = new Map(ranked.map((r, i) => [r[1], Math.ceil((4 * (i + 1)) / ranked.length)]));
+      const fmt = (x) => x.toLocaleString("en-US", { maximumFractionDigits: 0 });
+      const signed = (x) => (x > 0 ? "+" : "") + x.toFixed(2) + "%";
+      const tone = (x) => (x < 0 ? "bad" : x > 0 ? "good" : "");
+      let sort = 5,
+        ascending = true;
+      const fields = [
+        "Clip",
+        "Height",
+        "Frames",
+        "Pata B",
+        "MPEG-1 B",
+        "Bytes saved",
+        "Saving",
+        "PSNR dB",
+        "Motion",
+        "Raw fps",
+      ];
+      function selected() {
+        const mode = $("source").value;
+        if (mode === "games-fixed" || mode === "games-split") {
+          const sources = mode === "games-fixed" ? ["hd"] : ["partition", "extra"];
+          return data.filter((r) => sources.includes(r[0]) && ["Gaming", "Sports"].includes(r[2]));
+        }
+        if (mode === "combined-extra") return data.filter((r) => r[0] === "combined" && !partitionIDs.has(r[1]));
+        if (mode === "subset") return data.filter((r) => r[0] === "hd" && partitionIDs.has(r[1]));
+        return data.filter((r) => (mode === "paired" ? r[0] === "review" && rawIDs.has(r[1]) : r[0] === mode));
+      }
+      function categories() {
+        const names = [...new Set(selected().map((r) => r[2]))].sort();
+        $("category").replaceChildren(new Option("All categories", ""), ...names.map((n) => new Option(n, n)));
+      }
+      function render() {
+        const choice = $("source").value,
+          compare = choice === "combined" || choice === "combined-extra",
+          match = $("method").value === "match",
+          category = $("category").value,
+          height = +$("height").value;
+        const q = +$("quartile").value;
+        const all = selected()
+          .filter((r) => !q || quartiles.get(r[1]) === q)
+          .filter((r) => (!category || r[2] === category) && (!height || r[3] === height))
+          .map((r) => {
+            const [source, id, genre, h, p, estimate, actual, n, db, refdb, motion, fps] = r,
+              m = match ? estimate : actual;
+            const control = compare ? controls.get(id) : null;
+            const before = compare ? control[match ? 5 : 6] : 0;
+            return [
+              id,
+              h,
+              n,
+              p,
+              m || null,
+              m ? m - p : null,
+              m ? 100 * (1 - p / m) : null,
+              db,
+              motion,
+              fps ? +fps : null,
+              compare ? 100 * (control[4] / before - p / m) : null,
+              compare ? db - control[8] : null,
+              Math.abs(db - refdb),
+            ];
+          });
+        const rows = all.filter((r) => r[4]),
+          N = rows.length;
+        const sum = (i) => rows.reduce((v, r) => v + r[i], 0);
+        const shares = rows.map((r) => r[6]).sort((a, b) => a - b);
+        const label = {
+          rebuild:
+            "Experimental one-pass encoder. Same 183 HD windows as the default encoder, including the 24 pilot sources. Each reference matches this encoder’s PSNR.",
+          combined: "Wider forward search and table-aware coefficient costs, with two local rechecks. All 183 review windows.",
+          "combined-extra": "The 135 review videos outside the 48-window pilot. The 55 reserved videos remain separate.",
+          two: "Two local rechecks. Control for wider forward search and table-aware coefficient costs on the same 183 windows.",
+          hd: "Earlier eight-candidate HD encoder, 80 decoder decisions. All 183 review windows, including the 48 used in the motion comparison.",
+          subset: "Fixed 16×16 motion. These are the same 48 windows as the adaptive 8×8 experiment.",
+          partition: "Adaptive 8×8 luma motion, 86 decoder decisions. Compare with the 48-window fixed 16×16 selection.",
+          "games-fixed": "All 33 gaming and 11 sports windows with one motion vector per tile. Eight also belong to the balanced 48.",
+          "games-split": "The same 33 gaming and 11 sports windows with optional 8×8 luma motion. Eight also belong to the balanced 48.",
+          reference:
+            "Extended two-pass search with quadrant overrides. Same 183 HD windows, with MPEG-1 measured at this encoder’s PSNR.",
+          review:
+            "239 HD videos audited. 55 reserved by creator and identified game families. One unsupported width. The remaining 183 have 2–4 second test windows.",
+          raw: "Raw 30 fps control. The clips share source IDs and frame ranges with the H.264 subset.",
+          paired:
+            "H.264 edition of the raw control clips. Compare with the raw subset at the same filter settings.",
+          archive:
+            "Historical 32 development cases, 24-frame groups. Select measured files to reproduce the original headline.",
+        };
+        $("scope").textContent = label[choice];
+        function metric(id, v) {
+          $(id).textContent = N ? signed(v) : "—";
+          $(id).className = N ? tone(v) : "";
+        }
+        metric("total", 100 * (1 - sum(3) / sum(4)));
+        metric("median", (shares[Math.floor((N - 1) / 2)] + shares[Math.floor(N / 2)]) / 2);
+        $("sizes").textContent = N
+          ? (sum(3) / 1e6).toFixed(2) + " vs " + (sum(4) / 1e6).toFixed(2) + " MB"
+          : "No matches";
+        $("wins").textContent = shares.filter((s) => s > 0).length + " / " + N;
+        $("matched").textContent = all.length - N + " unmatched of " + all.length;
+        $("goal").textContent = rows.filter((r) => r[3] <= (1 - target / 100) * r[4]).length + " / " + N;
+        $("gap").hidden = !match || !N;
+        if (match && N) {
+          const gap = sum(3) - (1 - target / 100) * sum(4);
+          $("gap").textContent = gap > 0
+            ? "Reaching " + target + "% at this quality would require " + fmt(gap) + " fewer bytes (" +
+              (100 * gap / sum(3)).toFixed(2) + "% of the selected Pata files)."
+            : "These files meet the " + target + "% target with " + fmt(-gap) + " bytes to spare.";
+        }
+        $("quality").textContent = N ? (sum(7) / N).toFixed(2) + " dB mean Pata PSNR" : "";
+        $("change").hidden = !compare || !N;
+        if (compare && N) {
+          const oldSum = (i) => rows.reduce((v, r) => v + controls.get(r[0])[i], 0);
+          const baseline = 100 * (1 - oldSum(4) / oldSum(match ? 5 : 6));
+          const gain = 100 * (1 - sum(3) / sum(4)) - baseline;
+          $("change").textContent = "Against the two-recheck control (" + signed(baseline) + " vs MPEG-1), savings changed by " +
+            gain.toFixed(2) + " percentage points. " + rows.filter(r => r[10] > 0).length + " of " + N +
+            " clips improved. Mean PSNR changed by " + (sum(11) / N).toFixed(3) + " dB.";
+        }
+        $("caption").textContent = match
+          ? "MPEG-1 bytes estimated between adjacent quantizers at Pata quality. Only bracketed cases enter totals."
+          : (choice === "archive" ? "Original measured references. " : "Closest measured PSNR per clip. ") +
+            (N ? "Mean absolute difference " + (sum(12) / N).toFixed(3) + " dB." : "");
+        $("detail").textContent = N
+          ? "Bigger reference files on the right carry more weight in total savings."
+          : "No matching cases for these filters.";
+        const svg = $("plot");
+        svg.replaceChildren();
+        function node(tag, props, text) {
+          let el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+          for (const k in props) el.setAttribute(k, props[k]);
+          if (text) el.textContent = text;
+          svg.append(el);
+          return el;
+        }
+        if (N) {
+          const log = rows.map((r) => Math.log10(r[4] / 1000)),
+            min = Math.floor(Math.min(...log)),
+            max = Math.max(min + 1, Math.ceil(Math.max(...log)));
+          const bottom = Math.min(-20, Math.floor(shares[0] / 20) * 20),
+            top = Math.max(60, Math.ceil(shares[N - 1] / 20) * 20);
+          const width = Math.min(980, Math.round(svg.getBoundingClientRect().width));
+          svg.setAttribute("viewBox", "0 0 " + width + " 300");
+          const X = (x) => 60 + ((x - min) * (width - 94)) / (max - min),
+            Y = (y) => 16 + (225 * (top - y)) / (top - bottom);
+          for (let i = min; i <= max; i++) {
+            node("line", { x1: X(i), x2: X(i), y1: 16, y2: 245, stroke: "#e5ebe7" });
+            node("text", { x: X(i), y: 262, "text-anchor": "middle" }, (10 ** i).toLocaleString("en-US"));
+          }
+          const ticks = [...new Set([bottom, 0, target, top])];
+          for (const v of ticks) {
+            node("line", {
+              x1: 54,
+              x2: width - 26,
+              y1: Y(v),
+              y2: Y(v),
+              stroke: v === target ? "#0a806e" : v === 0 ? "#354f56" : "#d7dfdb",
+              "stroke-dasharray": v === target ? "6 4" : "none",
+            });
+            node("text", { x: 48, y: Y(v) + 4, "text-anchor": "end" }, v + "%");
+          }
+          node(
+            "text",
+            { x: width / 2, y: 291, "text-anchor": "middle" },
+            "MPEG-1 size in kB · logarithmic scale",
+          );
+          rows.forEach((r, i) => {
+            const dot = node("circle", {
+              cx: X(log[i]),
+              cy: Y(r[6]),
+              r: 5,
+              class: r[6] < 0 ? "loss" : "",
+              tabindex: 0,
+              "aria-label": r[0] + " " + signed(r[6]),
+            });
+            const show = () =>
+              ($("detail").textContent =
+                r[0] +
+                "  ·  " +
+                signed(r[6]) +
+                "  ·  " +
+                fmt(r[3]) +
+                " Pata bytes vs " +
+                fmt(r[4]) +
+                " MPEG-1 bytes  ·  " +
+                r[2] +
+                " frames");
+            dot.onmouseenter = dot.onfocus = dot.onclick = show;
+          });
+        }
+        const columns = compare ? [...fields, "Gain (pp)", "Δ PSNR (dB)"] : fields;
+        if (sort >= columns.length) sort = 5;
+        $("fields").replaceChildren(
+          ...columns.map((label, i) => {
+            let th = document.createElement("th"),
+              btn = document.createElement("button");
+            btn.textContent = label + (sort === i ? (ascending ? " ↑" : " ↓") : "");
+            btn.onclick = () => {
+              ascending = sort === i ? !ascending : true;
+              sort = i;
+              render();
+            };
+            th.append(btn);
+            return th;
+          }),
+        );
+        all.sort((a, b) =>
+          a[sort] == null
+            ? 1
+            : b[sort] == null
+              ? -1
+              : (ascending ? 1 : -1) * (sort === 0 ? a[0].localeCompare(b[0]) : a[sort] - b[sort]),
+        );
+        $("table").replaceChildren(
+          ...all.map((r) => {
+            const tr = document.createElement("tr");
+            r.slice(0, columns.length).forEach((value, i) => {
+              const td = tr.insertCell();
+              td.textContent =
+                value == null
+                  ? "—"
+                  : i === 6
+                    ? signed(value)
+                    : i === 7 || i === 8
+                      ? value.toFixed(2)
+                      : i >= 3 && i <= 5
+                        ? fmt(value)
+                        : value;
+              if (i === 10 || i === 11) td.textContent = (value > 0 ? "+" : "") + value.toFixed(3);
+              if (i === 6 || i === 10 || i === 11) td.className = tone(value);
+            });
+            return tr;
+          }),
+        );
+      }
+      $("source").onchange = () => {
+        $("quartile").value = "0";
+        $("quartile").disabled = $("source").value === "archive";
+        categories();
+        render();
+      };
+      window.addEventListener("resize", render);
+      for (const id of ["category", "method", "height", "quartile"]) $(id).onchange = render;
+      if (location.hash === "#combined") $("source").value = "combined";
+      categories();
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+--- a/player.go
++++ b/player.go
+@@ -5,10 +5,14 @@
+ 	"iter"
+ 	"runtime"
+ 	"sync"
++	"time"
+ 
+ 	"github.com/kefniark/paku"
+ )
+ 
++// Trace is written by one producer and read only after Close.
++var Trace []time.Time
++
+ // Player delivers decoded frames to the game thread. Do not copy it.
+ // Poll and Close return ErrBusy on concurrent or recursive calls.
+ type Player struct {
+@@ -100,6 +104,9 @@
+ 	// The second frame is decoded. Let the game use the first slot
+ 	// even when the decoder shares a single Go processor with the game.
+ 	if b.count == 1 {
++		if Trace != nil {
++			Trace[0] = time.Now()
++		}
+ 		p.ready <- b.slots[0]
+ 		runtime.Gosched()
+ 	}
+@@ -107,6 +114,9 @@
+ 	snapshot(slot, f)
+ 	b.count++
+ 	if b.count >= 2 {
++		if Trace != nil {
++			Trace[b.count-1] = time.Now()
++		}
+ 		p.ready <- *slot
+ 	}
+ 	return nil
+@@ -115,6 +125,9 @@
+ // Deliver a lone frame even if the stream ended with an error.
+ func (b *buffer) flush() {
+ 	if b.count == 1 {
++		if Trace != nil {
++			Trace[0] = time.Now()
++		}
+ 		b.player.ready <- b.slots[0]
+ 	}
+ }
+--- a/bench/cmd/poll/main.go
++++ b/bench/cmd/poll/main.go
+@@ -40,7 +40,7 @@
+ 	}
+ 	workers, hz, frames := number(os.Args[2]), number(os.Args[3]), number(os.Args[5])
+ 	game := time.Duration(number(os.Args[4])) * time.Millisecond
+-	runtime.GOMAXPROCS(workers)
++	// The harness sets GOMAXPROCS separately from the worker count.
+ 	data, err := os.ReadFile(os.Args[6])
+ 	check(err)
+ 	start := pata.NewPlayer
+@@ -83,21 +83,31 @@
+ 	}
+ 	// Keep every poll, including empty ticks. Write after the timed section.
+ 	type sample struct {
+-		frame           int
+-		ready           bool
+-		wake, poll, end time.Duration
++		frame                     int
++		ready                     bool
++		wake, poll, end, finished time.Duration
+ 	}
+ 	var samples []sample
+ 	trace := os.Getenv("PATA_TRACE")
+ 	if trace != "" {
+ 		samples = make([]sample, 0, 2*frames)
+ 	}
++	pata.Trace = make([]time.Time, frames)
+ 	runtime.GC()
+ 	cpu, _ := usage()
+ 	begin := time.Now()
+ 	p, err := start(data, workers)
+ 	check(err)
+-	upload := func(pata.Frame) {}
++	// Reuse one CPU upload destination for the three 1080p planes.
++	dst := make([]byte, 1920*1080*3/2)
++	upload := func(f pata.Frame) {
++		n := copy(dst, f.Y)
++		n += copy(dst[n:], f.U)
++		n += copy(dst[n:], f.V)
++		if n != f.Width*f.Height*3/2 || f.Height != 1080 || f.A != nil {
++			panic("expected opaque 1080p")
++		}
++	}
+ 	for {
+ 		ok, err := p.Poll(upload)
+ 		check(err)
+@@ -110,11 +120,6 @@
+ 	var repeats, boundary, late, missed int
+ 	var longest, worst time.Duration
+ 	for tick, shown := 1, 1; shown < frames; tick++ {
+-		if game != 0 {
+-			until := time.Now().Add(game)
+-			for time.Now().Before(until) {
+-			}
+-		}
+ 		due := first.Add(time.Duration(tick) * time.Second / time.Duration(hz))
+ 		time.Sleep(time.Until(due))
+ 		now := time.Now()
+@@ -126,8 +131,13 @@
+ 		ok, err := p.Poll(upload)
+ 		done := time.Now()
+ 		longest = max(longest, done.Sub(now))
++		if game != 0 {
++			until := time.Now().Add(game)
++			for time.Now().Before(until) {
++			}
++		}
+ 		if trace != "" {
+-			samples = append(samples, sample{shown, ok, delay, done.Sub(now), done.Sub(first)})
++			samples = append(samples, sample{shown, ok, delay, done.Sub(now), done.Sub(first), time.Since(first)})
+ 		}
+ 		check(err)
+ 		if !ok || delay >= time.Second/time.Duration(hz) {
+@@ -143,12 +153,13 @@
+ 		}
+ 	}
+ 	check(p.Close())
++	runtime.KeepAlive(dst)
+ 	end, peak := usage()
+ 	if trace != "" {
+ 		file, err := os.Create(trace)
+ 		check(err)
+ 		for _, r := range samples {
+-			_, err = fmt.Fprintf(file, "%d,%t,%d,%d,%d\n", r.frame, r.ready, r.wake, r.poll, r.end)
++			_, err = fmt.Fprintf(file, "%d,%t,%d,%d,%d,%d,%d\n", r.frame, r.ready, r.wake, r.poll, r.end, pata.Trace[r.frame].Sub(first), r.finished)
+ 			check(err)
+ 		}
+ 		check(file.Close())

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pata · Forward anchor study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f3;color:#15343b;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:36px 24px 52px}
+section{background:white;padding:22px;border:1px solid #d6e0dc;border-radius:14px;margin-top:18px}
+header,.row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header b{letter-spacing:.11em;color:#07705e;font-size:12px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.042em}h2{font-size:20px;letter-spacing:-.02em}
+p{color:#516872;font-size:14px;max-width:98ch;margin-top:8px}
+label{display:block;color:#486268;font-size:13px}
+select{display:block;font:600 14px system-ui;padding:8px 12px;border:1px solid #bccdc6;background:white;color:#13323d;border-radius:6px;margin-top:4px}
+.scroll{overflow:auto}
+table{width:100%;border-spacing:0;font-size:14px;text-align:right;white-space:nowrap;margin:14px 0 6px}
+td,th{padding:10px;border-bottom:1px solid #dce6e1}
+td:first-child,th:first-child{text-align:left;font-weight:600}
+th{background:#f3f7f6;color:#435f67;font-weight:550;font-size:12px}
+.base{background:#e9f6f1}.selected{background:#eef3fc}.gain{color:#006955}.loss{color:#b13a1b}
+#bars{margin:18px 0 12px}
+.item{display:grid;grid-template-columns:190px 1fr 118px;align-items:center;gap:10px;margin:10px 0;font-size:14px}
+.track{height:13px;border-radius:3px;background:#eef2f2;position:relative}
+.track:after{position:absolute;content:"";left:50%;top:-3px;bottom:-3px;width:1px;background:#668287}
+.track div{position:absolute;height:100%;background:#15816f}.track .debit{background:#cc643d}
+.item span:last-child{text-align:right;font-weight:600}
+@media(max-width:650px){main{padding:20px 12px}section{padding:14px}.item{grid-template-columns:115px 1fr 84px;font-size:13px;gap:6px}select{max-width:100%}}
+</style>
+<main>
+<header><div><b>PATA &nbsp; / &nbsp; HD MOTION STUDY</b><h1>Forward reference frames</h1><p id="scope"></p></div>
+<label>Source selection<select id="group"></select></label></header>
+<section><h2>Compression and encoding cost</h2>
+<p>Savings compare total bytes with MPEG-1 at matched YUV PSNR. File reduction and CPU saved compare with the two-candidate HD build. The current compression target is 20% across the full review.</p>
+<div class="scroll"><table><thead><tr><th>Encoder</th><th>vs MPEG-1</th><th>Gain (pp)</th><th>Improved</th><th>Pata MB</th><th>File reduction</th><th>PSNR (dB)</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p>Improved counts windows with higher matched savings. The combined trial uses the same windows as the two individual tests.</p></section>
+<section>
+<div class="row"><h2>Where the file size changed</h2><label>Trial compared with HD<select id="trial"></select></label></div>
+<p id="description"></p>
+<div id="bars"></div>
+<p id="detail"></p>
+<p>Green bars show bytes saved and orange bars show additional bytes spent. The estimates use the encoded symbol probabilities. Small differences from measured file sizes come from the entropy coder's shared state.</p>
+</section>
+<section><h2>Encoding cost without tracing</h2><p>One 30-frame group from each selected source. Times are summed process CPU under concurrent load. Positive values mean lower CPU use than the named baseline.</p>
+<div class="scroll"><table><thead><tr><th>Encoder</th><th>CPU seconds</th><th>Saved vs eight</th><th>Saved vs HD</th></tr></thead><tbody id="time"></tbody></table></div>
+</section>
+<section><h2>Clip results</h2><p>Sorted by change in matched savings. Anchor and dependent reductions use each role's own bit cost in the HD baseline. Dependent pictures include midpoints and leaves.</p>
+<div class="scroll"><table><thead><tr><th>Source</th><th>HD vs MPEG-1</th><th>Trial vs MPEG-1</th><th>Gain (pp)</th><th>Δ PSNR (dB)</th><th>Anchors</th><th>Dependents</th></tr></thead><tbody id="clips"></tbody></table></div>
+<p>This comparison covers 48 complete excerpts from the 183-source review. The clips are previously compressed 30 fps video. No reserved sources were used.</p></section>
+</main>
+<script type="application/json" id="records">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id);
+const {summary,scores,timing}=JSON.parse($('records').textContent);
+const names={hd:'HD · two rechecks',wide:'Wider anchor search',local:'Eight anchor rechecks',prices:'Table-aware estimates',both:'Wide + table-aware'};
+const notes={wide:'Search a second area on the previous reference frame, then evaluate the best additional motion vector with full residual costs.',local:'Check all eligible half-pixel neighbors on forward anchors. Keep two candidates on intermediate pictures.',prices:'Estimate coefficient costs using the actual prefix tables and tail structure. This trial changes pricing on every picture.',both:'Combine wider search on forward anchors with the table-aware estimates on all pictures. This follow-up uses the same windows as the individual trials.'};
+const labels={all:'All windows',720:'720 lines',1080:'1080 lines',motion_q1:'Least motion · Q1',motion_q2:'Motion · Q2',motion_q3:'Motion · Q3',motion_q4:'Most motion · Q4'};
+for(const r of summary.filter(r=>r.variant==='hd'))$('group').add(new Option(labels[r.group]||r.group,r.group));
+for(const v of Object.keys(notes))$('trial').add(new Option(names[v],v));
+const fmt=(value,d=2)=>Number(value).toFixed(d);
+const signed=(value,unit='',d=2)=>{let v=Number(fmt(value,d));return '<td class="'+(v>0?'gain':v<0?'loss':'')+'">'+(v>0?'+':'')+fmt(v,d)+unit+'</td>'};
+function render(){
+ const g=$('group').value,v=$('trial').value;
+ const rows=summary.filter(r=>r.group===g),focus=rows.find(r=>r.variant===v);
+ $('scope').textContent=focus.clips+' windows · '+Number(focus.frames).toLocaleString('en-US')+' frames · 80 decoder decisions';
+ $('description').textContent=notes[v];
+ $('summary').replaceChildren();
+ for(const r of rows){
+  const tr=document.createElement('tr');
+  tr.className=r.variant==='hd'?'base':r.variant===v?'selected':'';
+  tr.innerHTML='<td>'+names[r.variant]+'</td><td><b>'+fmt(r.saving_pct)+'%</b></td>'+signed(r.gain_pp)+'<td>'+(r.variant==='hd'?'—':r.improved+' / '+r.clips)+'</td><td>'+fmt(r.pata_bytes/1e6,3)+'</td>'+signed(r.file_reduction_pct,'%')+'<td>'+fmt(r.psnr_db,3)+'</td>';
+  $('summary').append(tr);
+ }
+ const parts=[['Keyframes',+focus.key_saved_bytes],['Anchor coefficients',+focus.anchor_coeff_saved_bytes],['Anchor motion deltas',+focus.anchor_motion_saved_bytes],['Anchor flags',focus.anchor_saved_bytes-focus.anchor_coeff_saved_bytes-focus.anchor_motion_saved_bytes],['Midpoints',+focus.mid_saved_bytes],['Leaves',+focus.leaf_saved_bytes]];
+ const max=Math.max(1,...parts.map(p=>Math.abs(p[1])));
+ $('bars').replaceChildren();
+ for(const [label,bytes] of parts){
+  const row=document.createElement('div');row.className='item';
+  row.innerHTML='<span>'+label+'</span><div class="track"><div class="'+(bytes<0?'debit':'')+'" style="'+(bytes<0?'right':'left')+':50%;width:'+fmt(50*Math.abs(bytes)/max)+'%"></div></div><span>'+(bytes>0?'+':'')+fmt(bytes/1000,2)+' kB</span>';
+  $('bars').append(row);
+ }
+ const actual=rows.find(r=>r.variant==='hd').pata_bytes-focus.pata_bytes;
+ $('detail').textContent='Measured file size '+(actual>=0?'fell by ':'rose by ')+Math.abs(actual).toLocaleString('en-US')+' bytes.';
+ const selected=r=>g==='all'||g===r.height||g===r.category||g==='motion_q'+r.motion_quartile;
+ const keys=new Set(scores.filter(r=>r.variant==='hd'&&selected(r)).map(r=>r.id));
+ const cpu=v=>timing.filter(r=>keys.has(r.id)).reduce((t,r)=>t+Number(r[v+'_CPUus']),0);
+ $('time').replaceChildren();
+ for(const key of ['eight','hd','both']){
+   const tr=document.createElement('tr');
+   const value=cpu(key);
+   tr.innerHTML='<td>'+(names[key]||'Earlier HD · eight rechecks')+'</td><td>'+fmt(value/1e6)+'</td>'+signed(100*(1-value/cpu('eight')),'%',1)+signed(100*(1-value/cpu('hd')),'%',1);
+   $('time').append(tr);
+ }
+ const hd=new Map(scores.filter(r=>r.variant==='hd').map(r=>[r.id,r]));
+ const gain=r=>r.saving_pct-hd.get(r.id).saving_pct;
+ $('clips').replaceChildren();
+ for(const r of scores.filter(r=>r.variant===v&&selected(r)).sort((x,y)=>gain(y)-gain(x))){
+  const a=hd.get(r.id),tr=document.createElement('tr');
+  const cut=k=>a[k]>0?signed(100*(1-r[k]/a[k]),'%'):'<td>—</td>';
+  tr.innerHTML='<td></td><td>'+fmt(a.saving_pct)+'%</td><td>'+fmt(r.saving_pct)+'%</td>'+signed(gain(r))+signed(r.pata_psnr-a.pata_psnr,'',3)+cut('anchor')+cut('dependent');
+  tr.cells[0].textContent=r.id;$('clips').append(tr);
+ }
+}
+for(const key of ['group','trial'])$(key).addEventListener('change',render);
+render();
+</script>
+</html>

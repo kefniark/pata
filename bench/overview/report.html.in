@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pata · Playback review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#132c32;font:15px/1.5 system-ui,sans-serif}main{max-width:1290px;margin:auto;padding:36px 26px}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,4vw,48px);letter-spacing:-.055em;line-height:1.15;margin:8px 0 12px}h2{font-size:23px;letter-spacing:-.035em}p{max-width:90ch;color:#425b60}
+small,.tag{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700}.tag{color:#166754}
+section{background:white;border:1px solid #d7dfdb;border-radius:16px;padding:22px;margin:22px 0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);background:#103d40;color:white;gap:16px}.metrics strong{display:block;font-size:34px;letter-spacing:-.045em;color:#bdeeb5}
+header,form{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+form{justify-content:flex-start;margin:16px 0}label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+select{font:inherit;border:1px solid #b0c1c0;border-radius:8px;padding:7px 9px;background:#fff;color:inherit;max-width:100%}
+.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:10px 9px;text-align:right;border-bottom:1px solid #e4eae6}th{font-size:12px;color:#465e63;background:#f2f5f4}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:white;font-weight:650}
+tr.pata td{background:#e2f4e9;color:#075b41;font-weight:650}
+.up{color:#076747}.down{color:#9b4027}.note{font-size:13px;margin-top:14px;max-width:112ch}
+summary{font-weight:700;cursor:pointer}details p{margin:10px 0} footer{font-size:13px;color:#405c61}
+@media(max-width:780px){main{padding:18px 10px}section{padding:14px}.metrics{grid-template-columns:repeat(2,1fr);font-size:13px}.metrics strong{font-size:28px}label{flex-wrap:wrap}td,th{padding:9px 7px}}
+</style>
+<main>
+<span class="tag">Pata &nbsp; / &nbsp; Codec review</span>
+<h1>Codec comparison · 24 videos</h1>
+<p>Each video contributes its first 30 frames from a fixed review window. This is one group per video. Each decoder plays the same frames six times to measure timing variation.</p>
+<section>
+<header><h2>Software playback</h2><small id="coverage"></small></header>
+<form>
+<label>Source <select id="filter"><option value="all">All 24 videos</option><option value="720">720p · 12 videos</option><option value="1080">1080p · 12 videos</option></select></label>
+<label>Workers <select id="workers"><option value="main">Pata scaling + single-worker references</option><option value="1">Single worker</option><option value="4">Four workers</option><option value="all">Every configuration</option></select></label>
+<label>CPU budget <select id="rate"><option>60</option><option>30</option></select> fps</label>
+</form>
+<div class="metrics" style="padding:16px;border-radius:12px;margin-bottom:16px">
+<div><strong id="videos"></strong>source videos</div>
+<div><strong id="frames"></strong>source frames</div>
+<div><strong id="replays"></strong>replays per clip</div>
+<div><strong id="observations"></strong>timings per row</div>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Decoder</th><th>Workers</th><th>File MB</th><th>Raw %</th><th>PSNR dB</th><th>VMAF</th><th>Mean ms</th><th>P99 ms</th><th>Over 10 ms</th><th>CPU ms</th><th>CPU %</th><th>MiB</th><th>First ms</th><th>Decisions</th></tr></thead>
+<tbody id="results"></tbody></table></div>
+<p class="note">P99 is the 99th percentile of all visible frame intervals for this selection. The next column counts intervals above 10 ms. Real encoded files, including MP4 and WebM overhead. CPU % estimates the share of one core at the requested frame rate, summed across workers. The green lines show time and CPU against the selected frame budget, capped at 100%. First ms is the median of per-clip warm starts. Memory is sampled anonymous growth. All times end at YUV output.</p>
+</section>
+<section>
+<details><summary>File size at Pata’s PSNR</summary>
+<p>Positive savings mean Pata uses fewer bytes. The estimates target each clip’s HD PSNR. Each reference uses only clips where measured quality brackets that score.</p>
+<div class="scroll"><table>
+<thead><tr><th>Reference</th><th>Matched clips</th><th>Pata MB</th><th>Estimated reference MB</th><th>Pata wins</th><th>Pata savings</th></tr></thead>
+<tbody id="matched"></tbody></table></div>
+<p class="note">The comparison interpolates log bytes between adjacent quantizers for each clip. Three PFV clips lack a bracket.</p></details>
+</section>
+<section>
+<header><h2>Buffered Pata · 1080p60</h2><small>Separate fixed playback set</small></header>
+<p>24 clips · 1,301 frames · 51 groups · 4 passes. Each row covers 96 starts and 5,108 intervals. The filters above apply only to the codec comparison.</p>
+<div class="scroll"><table>
+<thead><tr><th>Workers</th><th>Start p50 ms</th><th>Gap p99 ms</th><th>Gap p99.9 ms</th><th>Worst gap ms</th><th>Repeats</th><th>Tick p99 ms</th><th>CPU overruns</th><th>CPU ms/frame</th></tr></thead>
+<tbody id="game"></tbody></table></div>
+<p class="note">Two slots with direct YUV handoff. Gap measures elapsed time between successful polls including retries. Tick time includes wake delay, copying the planes and 4 ms of simulated game work. A CPU overrun means the tick finished after the next scheduled refresh. CPU includes game work. GPU upload and presentation are excluded.</p>
+</section>
+<section>
+<details><summary>How these videos relate to the other tests</summary>
+<p>The codec table above uses 24 videos, 720 source frames in all. On this entire set, the current Pata encoder saved 12.55% in total against MPEG-1 at matched YUV PSNR. This estimate differs from comparing the actual files at their nearest encoder settings.</p>
+<p>The Pata-only timing study adds 24 different videos with longer excerpts. It covers 48 videos and 2,652 source frames in all, including repeated group starts.</p>
+<p>The full compression review uses 183 videos and 16,214 source frames, including longer excerpts of the 24 here. It measured 20.43% total savings against matched MPEG-1. It has no full-set p99 measurement. These fixed results are independent of the table filters.</p></details></section>
+<section><details><summary>Method and limits</summary>
+<p>24 pinned YouTube-UGC review sources, 12 each at 720 and 1080 lines. Each contributes 30 consecutive native frames at 30 fps. These shorter windows are sensitive to keyframe cost. Test footage is previously compressed and opaque.</p>
+<p>Ryzen 7 5700U, Linux amd64, Go 1.27.4, FFmpeg native software decoders and libpfvdec. Two trials of three warm replays contribute 180 frame intervals per clip, including restart and drain. P99 uses nearest rank. Intervals measure time until the next output is available. Decoders can do work ahead of display. Memory comes from separate validation runs. No disk reads, demuxing, RGBA conversion or GPU rendering in the timed region.</p>
+<p>The decisions column counts source-level control flow in selected decoder files. FFmpeg shares its MPEG-1 and MPEG-2 implementation. Scopes differ across projects. VMAF is an objective estimate on real files. Quality matching uses PSNR only.</p>
+</details></section>
+<footer>Pata · PATA v1 · 19 December 2026 &nbsp; / &nbsp; 1 MB = 1,000,000 bytes &nbsp; / &nbsp; 1 MiB = 1,048,576 bytes</footer>
+</main>
+<script>
+const rows=__ROWS__;
+const names={pata:"Pata",mpeg1:"MPEG-1",mpeg2:"MPEG-2",pfv:"PFV",h264:"H.264 / MP4",vp9:"VP9 / WebM"};
+const el=id=>document.getElementById(id);
+const sum=(a,k)=>a.reduce((s,r)=>s+r[k],0),avg=(a,k)=>sum(a,k)/a.length;
+function med(a,k){const x=a.map(r=>r[k]).sort((a,b)=>a-b);return (x[Math.floor(x.length/2)]+x[Math.floor((x.length-1)/2)])/2}
+const fmt=(n,d=2)=>n.toFixed(d);
+for(const g of __GAME__){
+ const row=el('game').insertRow();
+ for(const value of [g.workers,fmt(g.startup_ms),fmt(g.gap99_ms),fmt(g.gap999_ms),fmt(g.worst_ms),g.repeats,fmt(g.tick99_ms),g.overruns,fmt(g.cpu_ms)])
+  row.insertCell().textContent=value;
+}
+const clipIDs=Array.from(new Set(rows.map(r=>r.id))).sort();
+for(const id of clipIDs)el('filter').add(new Option(id,id));
+function update(){
+ const f=el('filter').value,n=el('workers').value,rate=Number(el('rate').value);
+ const set=rows.filter(r=>f==='all'||r.id===f||String(r.height)===f);
+ const clips=set.filter(r=>r.codec==='pata' && r.workers===1);
+ const count=clips.length;
+ const number=n=>n.toLocaleString('en-US');
+ el('videos').textContent=count;
+ el('frames').textContent=number(sum(clips,'frames'));
+ el('replays').textContent=clips[0].replays;
+ el('observations').textContent=number(clips.reduce((n,r)=>n+r.frame_ns.length,0));
+ el('coverage').textContent='Selected '+count+' of '+clipIDs.length+' videos';
+ const body=el('results'),match=el('matched');body.replaceChildren();match.replaceChildren();
+ function add(parent,values,cls=''){
+  const tr=parent.insertRow();tr.className=cls;
+  for(const v of values)tr.insertCell().textContent=v;
+  return tr;
+ }
+ for(const c of Object.keys(names)){
+  const a=set.filter(r=>r.codec===c);
+  for(const w of [1,2,4]){
+   if(n!=='all' && (n==='main'? c!=='pata'&&w!==1:Number(n)!==w))continue;
+   const b=a.filter(r=>r.workers===w);if(!b.length)continue;
+   const times=b.flatMap(r=>r.frame_ns).sort((x,y)=>x-y);
+   const p99=times[Math.ceil(times.length*99/100)-1]/1e6;
+   const misses=times.filter(t=>t>1e7).length;
+   const tr=add(body,[names[c],w,fmt(sum(b,'size')/1e6,3),fmt(100*sum(b,'size')/sum(b,'raw')),fmt(avg(b,'psnr')),fmt(avg(b,'vmaf')),fmt(avg(b,'wall_ms')),fmt(p99),misses+' / '+times.length,fmt(avg(b,'cpu_ms')),fmt(avg(b,'cpu_ms')*rate/10,1),fmt(avg(b,'delta_kib')/1024),fmt(med(b,'first_ms')),b[0].decisions],c);
+   if(p99>10)tr.cells[7].style.color='#a03a19';
+   for(const [i,k] of [[6,'wall_ms'],[9,'cpu_ms']]){
+    const pct=Math.min(100,100*avg(b,k)/(1000/rate));
+    tr.cells[i].style.backgroundImage='linear-gradient(to right, #78b7ae '+pct+'%, transparent '+pct+'%)';
+    tr.cells[i].style.backgroundSize='100% 3px';
+    tr.cells[i].style.backgroundRepeat='no-repeat';
+    tr.cells[i].style.backgroundPosition='left bottom';
+   }
+  }
+  if(c==='pata')continue;
+  const b=a.filter(r=>r.workers===1&&r.matched>0);
+  if(!b.length){add(match,[names[c],'0 / '+count,'—','—','—','Unmatched']);continue}
+  const p=sum(b,'pata'),m=sum(b,'matched'),s=100*(1-p/m);
+  const tr=add(match,[names[c],b.length+' / '+count,fmt(p/1e6,3),fmt(m/1e6,3),b.filter(r=>r.pata<r.matched).length,fmt(s)+'%']);
+  tr.lastChild.className=s>=0?'up':'down';
+ }
+}
+for(const id of ['workers','rate','filter'])el(id).onchange=update;
+update();
+</script>
+</html>

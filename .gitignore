@@ -1,0 +1,9 @@
+/bench/runs/
+/pata
+/pata.exe
+/results.csv
+/hd.csv
+/*.test
+*.prof
+/site/node_modules/
+/site/dist/

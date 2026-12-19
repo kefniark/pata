@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pata · HD encoder comparisons</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#f2f5f3;color:#122e38;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main {max-width:1190px;margin:auto;padding:36px 24px 60px}
+h1,h2,p {margin:0}
+h1 {font-size:clamp(26px,4vw,38px);letter-spacing:-.045em;line-height:1.16}
+h2 {font-size:19px;letter-spacing:-.025em}
+p,small {color:#526971}
+p {font-size:14px;margin-top:8px;max-width:90ch}
+header,.row {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header {margin-bottom:22px}
+b.tag {display:block;letter-spacing:.12em;color:#08705e;font-size:12px;margin-bottom:6px}
+label {font-size:13px;color:#334d56;display:block}
+select {display:block;background:#fff;border:1px solid #bdccc9;border-radius:6px;padding:9px 12px;color:#122e38;font:600 14px system-ui;margin-top:4px;max-width:100%}
+section,article {background:#fff;border:1px solid #d8e1dd;margin-top:16px;padding:20px;border-radius:12px;min-width:0}
+.grid {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.scroll {overflow:auto}
+table {margin:14px 0 4px;width:100%;border-spacing:0;text-align:right;white-space:nowrap;font-size:14px}
+td,th {padding:9px 10px;border-bottom:1px solid #e0e6e3}
+th {font-size:12px;color:#506871;font-weight:550;background:#f6f8f7}
+td:first-child,th:first-child {text-align:left}
+td:first-child {font-weight:550}
+tr.base {background:#e8f5f0}
+tr.focus {background:#eff4fc}
+.pos {color:#05705c} .neg {color:#a53e23}
+.meter {display:grid;grid-template-columns:132px 1fr 72px;align-items:center;gap:10px;font-size:14px;margin-top:10px}
+.meter span:last-child {text-align:right}
+.track {height:10px;border-radius:3px;background:#edf1ee;overflow:hidden}
+.track div {height:100%;background:#188473}
+article:nth-child(2) .track div {background:#5579ad}
+@media(max-width:780px){.grid{display:block}main{padding:20px 12px}section,article{padding:15px}.meter{grid-template-columns:112px 1fr 61px}td,th{padding:8px}select{width:100%}}
+</style>
+<main>
+<header><div><b class="tag">PATA &nbsp; / &nbsp; ENCODER STUDY</b><h1>HD compression and CPU cost</h1>
+<p id="scope"></p></div><label>Compare windows<select id="group"></select></label></header>
+<section><div class="row"><h2>Encoder trials</h2><label>Adaptive schedule comparison<select id="mode"><option value="schedule">Keep MPEG-1 restarts fixed</option><option value="schedule-paired" selected>Move MPEG-1 restarts too</option></select></label></div>
+<p>Savings use total bytes against MPEG-1 at matched YUV PSNR. The current target is 20%. This archived comparison also tracks the original 25% threshold. Each change starts from the HD encoder.</p>
+<div class="scroll"><table><thead><tr><th>Trial</th><th>vs MPEG-1</th><th>Gain (pp)</th><th>At least 25%</th><th>Pata MB</th><th>PSNR (dB)</th><th>Encode CPU (s)</th><th>CPU saved</th></tr></thead><tbody id="main"></tbody></table></div>
+<p>Gain and CPU saved use HD as the baseline. CPU is summed process time under concurrent load. Small timing differences are noisy. Both two-candidate trials followed the initial results.</p></section>
+<div class="grid">
+<article><h2>What the HD encoder sends</h2><div id="syntax"></div><p id="overhead"></p></article>
+<article><h2>Which pictures use those bits</h2><div id="frames"></div><p id="entropy"></p><p>Each chart attributes the same packet bytes using the probabilities of the symbols actually sent. Small differences come from rounding and shared entropy states.</p></article>
+</div>
+<section><div class="row"><h2>Individual windows</h2><label>Trial to compare with HD<select id="trial"></select></label></div>
+<p>Windows are ordered by change in savings. File reduction uses actual Pata bytes at the same quantizer. Positive values indicate smaller files.</p>
+<div class="scroll"><table><thead><tr><th>Source</th><th>HD saving</th><th>Trial saving</th><th>Gain (pp)</th><th>File reduction</th><th>Δ PSNR (dB)</th><th>Group lengths</th></tr></thead><tbody id="clips"></tbody></table></div>
+<p>One 2–4 second window per previously compressed source at 30 fps. The balanced 48 are a subset of the 183 review sources. No reserved sources are included. This comparison covers one quality setting.</p>
+</section>
+</main>
+<script type="application/json" id="records">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('records').textContent);
+const names={hd:'HD baseline','basic-search':'Basic motion search',static:'Fixed bit estimates',greedy:'Greedy quantization','no-refine':'No half-pixel recheck',temporal:'Temporal allocation',statistical:'Table-aware estimates',schedule:'Adaptive restarts',shortlist:'Two-candidate recheck',balanced:'Two candidates + temporal'};
+const option=(id,title,value)=>$(id).add(new Option(title,value));
+const groups={all:'All windows',720:'720 lines',1080:'1080 lines',motion_q1:'Least motion · Q1',motion_q2:'Motion · Q2',motion_q3:'Motion · Q3',motion_q4:'Most motion · Q4'};
+for (const r of data.bits) option('group',groups[r.group]||r.group,r.group);
+for (const [k,v] of Object.entries(names)) if(k!=='hd') option('trial',v,k);
+$('trial').value='shortlist';
+function num(n,d=2){return Number(n).toFixed(d)}
+function cell(v,unit='',decimals=2){
+ const n=Number(num(v,decimals));
+ return '<td class="'+(n>0?'pos':n<0?'neg':'')+'">'+(n>0?'+':'')+num(n,decimals)+unit+'</td>';
+}
+function draw(id,rows){
+ $(id).replaceChildren();
+ for(const [label,n] of rows){
+  const row=document.createElement('div');row.className='meter';
+  row.innerHTML='<span>'+label+'</span><div class="track"><div style="width:'+num(n,5)+'%"></div></div><span>'+num(n)+'%</span>';
+  $(id).append(row);
+ }
+}
+function render(){
+ const group=$('group').value;
+ const variant=key=>key==='schedule'?$('mode').value:key;
+ const focus=variant($('trial').value);
+ const stats=data.summary.filter(r=>r.group===group);
+ const b=data.bits.find(r=>r.group===group);
+ $('scope').textContent=b.clips+' windows · '+Number(b.frames).toLocaleString('en-US')+' frames · 80 decoder decisions';
+ $('main').replaceChildren();
+ for(const [key,title] of Object.entries(names)){
+  const r=stats.find(s=>s.variant===variant(key));
+  const tr=document.createElement('tr');
+  tr.className=key==='hd'?'base':r.variant===focus?'focus':'';
+  tr.innerHTML='<td>'+title+'</td><td><b>'+num(r.saving_pct)+'%</b></td>'+cell(r.gain_pp)+'<td>'+r.saved25+' / '+r.clips+'</td><td>'+num(r.pata_bytes/1e6)+'</td><td>'+num(r.psnr_db,3)+'</td><td>'+num(r.encode_cpu_s,1)+'</td>'+cell(r.encode_reduction_pct,'%',1);
+  $('main').append(tr);
+ }
+ draw('syntax',[['DC',b.dc_pct],['Low frequency',b.low_pct],['Mid frequency',b.middle_pct],['High frequency',b.high_pct],['Motion deltas',b.vectors_pct],['All flags',+b.mode_flags_pct + +b.tile_flags_pct + +b.block_flags_pct]]);
+ draw('frames',[['Keyframes',b.key_pct],['Anchors',b.anchor_pct],['Midpoints',b.mid_pct],['Leaves',b.leaf_pct]]);
+ $('overhead').textContent='Coefficients account for '+num(b.coeff_pct)+'% of total bytes. Headers and band fields take '+num(b.metadata_pct,3)+'%.';
+ $('entropy').textContent='Even free, perfectly fitted static tables for the existing joint symbols could recover only '+num(b.joint_gap_pct)+'% of the total in modeled bits.';
+ const selected=r=>group==='all'||r.category===group||r.height===group||'motion_q'+r.motion_quartile===group;
+ const base=new Map(data.scores.filter(r=>r.variant==='hd').map(r=>[r.id,r]));
+ const gain=r=>r.saving_pct-base.get(r.id).saving_pct;
+ $('clips').replaceChildren();
+ for(const r of data.scores.filter(r=>r.variant===focus&&selected(r)).sort((a,b)=>gain(b)-gain(a))){
+  const c=base.get(r.id),tr=document.createElement('tr');
+  tr.innerHTML='<td></td><td>'+num(c.saving_pct)+'%</td><td>'+num(r.saving_pct)+'%</td>'+cell(gain(r))+cell(100*(1-r.pata_bytes/c.pata_bytes),'%')+cell(r.pata_psnr-c.pata_psnr,'',3)+'<td>'+r.lengths+'</td>';
+  tr.cells[0].textContent=r.id;
+  $('clips').append(tr);
+ }
+}
+for(const id of ['group','mode','trial']) $(id).addEventListener('change',render);
+render();
+</script>
+</html>

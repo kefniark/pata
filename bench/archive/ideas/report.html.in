@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pata · Ten encoder experiments</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f4;color:#11343b;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1170px;margin:auto;padding:32px 22px 50px}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header b{font-size:12px;color:#08705c;letter-spacing:.1em}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.035em}h2{font-size:20px;letter-spacing:-.02em}
+p{font-size:14px;color:#4d6269;max-width:108ch;margin-top:7px}
+section{border:1px solid #d6e1dd;border-radius:12px;padding:20px;margin-top:20px;background:white}
+select{font:600 14px system-ui;padding:9px;border:1px solid #a9bdb8;background:white;color:inherit;border-radius:6px;display:block;margin-top:4px}
+label{font-size:13px;color:#435d62} .scroll{overflow:auto;margin:14px 0 9px}
+table{border-spacing:0;width:100%;white-space:nowrap;text-align:right;font-size:14px}
+td,th{padding:9px;border-bottom:1px solid #d9e4e0}
+th{font-size:12px;color:#476168;background:#f1f6f4;font-weight:550}
+td:first-child,th:first-child{text-align:left}
+button{font:600 14px system-ui;border:0;background:none;color:#144b59;cursor:pointer;min-height:24px}
+button:hover,button:focus{text-decoration:underline}
+.active{background:#e5f5ee}.positive{color:#086850}.negative{color:#a34123}
+.track{position:relative;width:108px;height:11px;border-radius:2px;background:#e9eeed}
+.track:before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#8b9f9f}
+.track span{position:absolute;height:100%;background:#0e806a}.track .minus{background:#bd552b}
+#sourceTable{max-height:330px}#sourceTable th{position:sticky;top:0}
+@media(max-width:640px){main{padding:20px 12px} section{padding:12px}td,th{padding:7px}}
+</style>
+<main>
+<header><div><b>PATA &nbsp; / &nbsp; EXPERIMENTAL HD</b><h1>Ten encoder experiments</h1>
+<p>Each trial changes one part of the same encoder. All use the same 80-decision player.</p></div>
+<label>Review windows<select id="subset"></select></label></header>
+<section>
+<h2 id="base"></h2>
+<p>Ranked by change in total savings against MPEG-1 at matched YUV PSNR. Gains use percentage points. The 20% goal applies to the full 183-video review. The experiments here cover its 48-window pilot.</p>
+<div class="scroll"><table><thead><tr><th>Experiment</th><th>vs MPEG-1</th><th colspan="2">Gain (pp)</th><th>Improved</th><th>File size</th><th>Δ PSNR</th><th>Encode CPU</th><th>Omit one (pp)</th></tr></thead><tbody id="ranking"></tbody></table></div>
+<p>Improved counts videos with higher matched savings. File size, PSNR and CPU changes compare each trial directly with the control. Negative file size or CPU changes indicate savings. CPU timings are approximate. The last column gives the range of total gains after removing each video in turn.</p>
+</section>
+<section><div class="line"><h2 id="title"></h2><label>Sort clips by<select id="order"><option value="gain">Lowest gain</option><option value="quality">Largest quality loss</option><option value="size">Largest original Pata file</option></select></label></div>
+<p id="detail"></p>
+<div class="scroll" id="sourceTable"><table><thead><tr><th>Video</th><th>Control vs MPEG-1</th><th>Trial vs MPEG-1</th><th>Gain (pp)</th><th>Bytes saved</th><th>Δ PSNR (dB)</th></tr></thead><tbody id="clips"></tbody></table></div>
+<p>Select an experiment in the ranking to inspect it. Every clip was re-encoded and decoded. Each adaptive restart trial moves the MPEG-1 restart points too. Do not add the gains across trials.</p></section>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const el=id=>document.getElementById(id);
+const {summary,scores,groups}=JSON.parse(el('data').textContent);
+if(scores.combined){
+ document.title='Pata · Combined encoder trial';
+ document.querySelector('h1').textContent='Combining experiments 1, 2 and 4';
+ document.querySelector('header p').textContent='The combination and control ran together. Individual results come from the earlier study. CPU changes use each run’s own control. All use the same 80-decision player.';
+}
+if(scores.dual){
+ document.title='Pata · Motion search';
+ document.querySelector('h1').textContent='Finding motion at two scales';
+ document.querySelector('header p').textContent='The control is the earlier HD encoder with experiments 1, 3 and 4. All trials share the same decoder and fixed group boundaries.';
+ document.querySelector('section p').textContent='Ranked by change in total savings against MPEG-1 at matched YUV PSNR. The target is 20% on all 183 videos. Choose the first 24 clips to compare all four searches.';
+ document.querySelector('section:last-child p:last-child').textContent='Select an experiment to inspect its clips. CPU estimates use archived control times except on the second 24 clips. The trials ran under different loads.';
+}
+if(scores.finalists){
+ document.title='Pata · Motion refinement';
+ document.querySelector('h1').textContent='Refining motion predictions';
+ document.querySelector('header p').textContent='Compare against the two-scale HD encoder. All builds use the same player and fixed group boundaries.';
+ document.querySelector('section p').textContent='The target is 20% fewer total bytes than MPEG-1 at matched YUV PSNR across all 183 videos. Choose the first 24 clips to see each change in isolation.';
+ document.querySelector('section:last-child p:last-child').textContent='Select a row to inspect its videos. Encoder CPU changes use archived control times and include differences in machine load.';
+}
+const methods={
+ finalists:['Combined search','Refine the best past and future matches separately, then rank the half-pixel neighbors of the winning motion using a 4×4 Hadamard transform.'],
+ latesatd:['Final refinement','Run the local half-pixel search after the wide searches and rank neighbors by transformed luma differences.'],
+ splitreach:['Separate references','Search up to 60 pixels in both references. Refine each match independently before comparing residual costs.'],
+ dense:['Denser wide search','Halve the spacing of the original search to four pixels. Score every fourth row before refining the match.'],
+ pyramid:['Four-pixel grid','Compare 4×4 luma averages every four pixels. Refine the best matches at full resolution.'],
+ fine:['Two-pixel grid','Compare overlapping 4×4 averages every two pixels. Refine the best matches at full resolution.'],
+ dual:['Both searches','Keep the original wide match. If the tile is still expensive, also test the four-pixel grid and compare the cost of coding the residuals.'],
+ combined:['Combined 1 + 2 + 4','Wider intermediate-frame search, adaptive group boundaries and motion code costs. Both codecs restart on the same frames.'],
+ biwide:['Wider motion search','Search a wider area for difficult intermediate frames using the past, blend and future predictions.'],
+ directions:['Separate motion finalists','Keep a separate candidate vector for each prediction direction.'],
+ transport:['Projected motion','Move the previous motion hints to the predicted object positions.'],
+ satd:['Hadamard ranking','Use a 4×4 transform to rank the two local motion refinements.'],
+ chroma:['Color-aware ranking','Include chroma differences when selecting local refinements.'],
+ pan:['Camera translation','Estimate a shared displacement from a sparse grid of tiles on each forward anchor.'],
+ mvprice:['Motion code costs','Estimate the cost of both motion deltas from the actual coding contexts.'],
+ trellis:['Wider trellis','Consider eight recent predecessors per coefficient instead of three.'],
+ prior:['Pooled coefficient costs','Share initial symbol costs across density classes until each has enough data.'],
+ schedule:['Adaptive restarts','Move group boundaries toward cuts or inexpensive keyframes, retaining the same maximum group length.']
+};
+const labels={all:'All 48 windows',second:'Second clip in each pair · 24',first:'First clip in each pair · 24',720:'720 lines',1080:'1080 lines',highest_motion:'Highest motion quarter',gaming_sports:'Gaming and sports'};
+if(scores.dual||scores.finalists)Object.assign(labels,{all:'All 183 videos',pilot:'Pilot · 48',screen:'First 24 clips',repeat:'Second 24 clips',additional:'Outside the pilot · 135',motion_Q4:'Highest motion quarter'});
+const subsets=(scores.dual||scores.finalists)?['all','pilot','screen','repeat','additional','720','1080','motion_Q4','Gaming','Sports']:['all','first','second','720','1080','highest_motion','gaming_sports'];
+for(const id of subsets)el('subset').add(new Option(labels[id]||id,id));
+const pct=x=>x.toFixed(2)+'%';
+const delta=(x,n=3,reverse=false)=>'<td class="'+(x===0?'':(reverse?-x:x)>0?'positive':'negative')+'">'+(x>0?'+':'')+x.toFixed(n)+'</td>';
+let pick='';
+function render(){
+ const g=el('subset').value,rows=summary.filter(r=>r.group===g);
+ const base=rows.find(r=>r.variant==='hd'),items=rows.filter(r=>r.variant!=='hd');
+ el('base').textContent='Control saved '+pct(base.saving_pct)+' over MPEG-1 · '+base.clips+' clips · '+base.frames.toLocaleString('en-US')+' frames';
+ if(!items.some(r=>r.variant===pick))pick=items[0].variant;
+ const scale=Math.max(...items.map(r=>Math.abs(r.gain_pp)),.001),body=el('ranking');
+ body.replaceChildren();
+ for(const [index,r] of items.entries()){
+  const name=r.variant,amount=50*Math.abs(r.gain_pp)/scale,negative=r.gain_pp<0;
+  const tr=body.insertRow();
+  tr.className=name===pick?'active':'';
+  tr.innerHTML='<td>'+(scores.combined?'':index+1)+'<button type="button">'+methods[name][0]+'</button></td><td>'+pct(r.saving_pct)+'</td><td><div class="track"><span class="'+(negative?'minus':'')+'" style="left:'+(negative?50-amount:50)+'%;width:'+amount+'%"></span></div></td>'+delta(r.gain_pp)+'<td>'+r.improved+' / '+r.clips+'</td><td>'+pct(r.bytes_change_pct)+'</td>'+delta(r.delta_db,4)+'<td>'+pct(r.cpu_change_pct)+'</td><td>'+r.leave_min_pp.toFixed(3)+' to '+r.leave_max_pp.toFixed(3)+'</td>';
+  tr.querySelector('button').onclick=()=>{pick=name;render()};
+ }
+ el('title').textContent=methods[pick][0];el('detail').textContent=methods[pick][1];
+ const per=groups[g].map(id=>{
+   const a=scores.hd[id],b=scores[pick][id];
+   return {id,a,b,gain:b.saving_pct-a.saving_pct,quality:b.pata_psnr-a.pata_psnr,size:-a.pata_bytes};
+ });
+ const order=el('order').value;
+ per.sort((a,b)=>a[order]-b[order]);el('clips').replaceChildren();
+ for(const r of per){
+  const tr=el('clips').insertRow();
+  tr.insertCell().textContent=r.id;
+  tr.insertAdjacentHTML('beforeend','<td>'+pct(r.a.saving_pct)+'</td><td>'+pct(r.b.saving_pct)+'</td>'+delta(r.gain)+'<td>'+(r.a.pata_bytes-r.b.pata_bytes).toLocaleString('en-US')+'</td>'+delta(r.quality,4));
+ }
+ el('sourceTable').scrollTop=0;
+}
+el('subset').onchange=el('order').onchange=render;render();
+</script>
+</html>

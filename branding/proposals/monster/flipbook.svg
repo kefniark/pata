@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1260" height="360" viewBox="0 0 1260 360" role="img" aria-labelledby="title desc">
+  <title id="title">Pata パタッ — The flipbook monster</title>
+  <desc id="desc">A turquoise flipbook with paper fangs and a ribbon tongue chases a yellow pixel bird that has escaped its pages.</desc>
+  <defs>
+<path id="star" d="M0-23Q4-4 19 0Q4 4 0 23Q-4 4-19 0Q-4-4 0-23"/>
+    <path id="a" fill-rule="evenodd" d="M95 15Q102 2 121 3Q143 4 143 27V112Q143 134 118 134Q100 134 94 121
+      C62 152 0 133 0 70C0 14 52-18 95 15ZM91 68C91 35 51 39 51 70C51 102 91 101 91 68Z"/>
+    <g id="type">
+      <path fill-rule="evenodd" d="M0 151V34Q0 7 29 5Q53 2 76 3C127 4 149 31 149 67C149 111 115 136 58 133V151
+        Q58 177 28 177Q0 177 0 151ZM58 48V91C80 94 100 86 100 67Q100 45 58 48Z"/>
+      <use xlink:href="#a" x="150" y="43"/>
+      <path d="M322 48V32Q322 9 349 9Q376 9 376 32V48H393Q414 48 414 69Q414 90 393 90H376V115
+        Q376 136 396 129Q413 124 417 148Q420 172 391 177Q322 187 322 124V90H318Q300 90 300 69Q300 48 318 48Z"/>
+      <use xlink:href="#a" x="421" y="43"/>
+    </g>
+    <g id="kana" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="8" d="M9 8Q6 20-4 30M24 8Q33 17 36 30M60 3Q55 15 46 21M59 8H79Q74 29 52 36M59 19L68 25M93 17L95 24M104 14L106 21M120 16Q116 32 100 37"/>
+      <circle cx="36" cy="1" r="5" stroke-width="4"/>
+    </g>
+    <g id="chick" stroke="#100f24" stroke-width="4" stroke-linejoin="round">
+      <path fill="#ffd355" d="M-31 1V-12H-21V-21H9V-14H19V-3H36V-11H44V5H36V14H26V22H-15V15H-24V8H-31Z"/>
+      <path fill="#fff3d9" stroke="none" d="M-22 4H-6V11H11V20H-13V13H-22Z"/>
+      <path fill="#fa605c" d="M-43-3H-27V8H-43Z"/>
+      <path fill="#100f24" stroke="none" d="M-18-10H-9V-1H-18Z"/>
+    </g>
+    <path id="up" fill="#ff9665" stroke="#100f24" stroke-linejoin="round" stroke-width="4" d="M1 4V-11H9V-21H19V-30H35V-17H28V-5H19V4Z"/>
+    <path id="down" fill="#ff9665" stroke="#100f24" stroke-linejoin="round" stroke-width="4" d="M1-2H19V6H27V16H34V28H17V20H8V12H1Z"/>
+    <g id="sheet">
+      <path fill="#c2b6ef" d="M-64-54H51L62-41V42Q62 57 47 57H-64Z"/>
+      <path fill="#fff3d9" d="M-64-55H46Q62-55 62-40V40L45 49H-64Z"/>
+      <path fill="none" stroke="#cdbeec" stroke-width="4" d="M-50-39H44V32H-50Z"/>
+      <path d="M38 49Q52 45 62 31L61 47Q55 54 38 49" fill="#ffb794" stroke-width="4"/>
+    </g>
+    <g id="coil">
+      <circle cy="13" r="13" fill="#159b9d" stroke-width="4"/>
+      <path fill="#ffd355" d="M-10 11V-7C-10-43 29-42 29-5H12C12-16 5-17 5-6V11Q-2 21-10 11Z" stroke-width="5"/>
+      <path fill="none" stroke="#fff3d9" d="M-3-4Q-2-19 6-22" stroke-width="4"/>
+    </g>
+    <g id="foldEye">
+      <circle r="43" fill="#fff3d9"/>
+      <path fill="#c4b7e7" stroke="none" d="M-36 15Q1 48 37 13Q27 41-3 39Q-27 38-36 15"/>
+      <g class="look" stroke="none">
+        <ellipse cx="-10" cy="3" rx="19" ry="23" fill="#15132c"/>
+        <circle cx="-17" cy="-6" r="6.5" fill="white"/>
+        <circle cx="-2" cy="12" r="3.6" fill="white"/>
+      </g>
+    </g>
+    <g id="boot">
+      <path fill="#fa605c" d="M-14-10L-13 17Q-50 9-50 33Q-49 47-35 47H7Q20 46 20 31V-10Z"/>
+      <path stroke="#ffb484" stroke-width="6" d="M-37 29Q-33 24-22 26"/>
+    </g>
+  </defs>
+  <style>
+    .ink {fill:none;stroke:#100f24;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+    .gallop {animation:hop .5s ease-in-out infinite}
+    .kick {animation:kick .5s ease-in-out infinite alternate}
+    .kick.far {animation-delay:-.5s}
+    .peel {animation:peel 1s ease-in-out infinite alternate}
+    .peel.back {animation-delay:-1s}
+    .escape {animation:escape 2s ease-in-out infinite}
+    .wing-up {animation:wing .32s steps(1,end) infinite}
+    .wing-down {animation:wing .32s steps(1,end) -.16s infinite}
+    .look {animation:watch 2s ease-in-out infinite}
+    .squint {animation:squint 4s linear infinite}
+    .tongue {animation:wag .5s ease-in-out infinite alternate}
+    .jaw {animation:jaw 2s ease-in-out infinite;transform-origin:104px 138px}
+    .pop {animation:pop 2s ease-out infinite;transform-origin:124px 118px}
+    @keyframes hop {0%,100%{transform:translateY(3px)}50%{transform:translateY(-9px)}}
+    @keyframes kick {from{transform:rotate(15deg)}to{transform:rotate(-22deg)}}
+    @keyframes peel {to{transform:rotate(12deg) translateY(-5px)}}
+    @keyframes escape {0%,100%{transform:translate(0,0)}32%{transform:translate(24px,21px)}44%{transform:translate(29px,20px)}63%{transform:translate(-9px,-35px)}80%{transform:translate(1px,-20px)}}
+    @keyframes wing {0%{opacity:1}50%{opacity:0}}
+    @keyframes watch {0%,100%{transform:translate(0,0)}40%{transform:translate(-4px,6px)}63%{transform:translate(0,-9px)}}
+    @keyframes squint {0%,74%,79%,100%{transform:scaleY(1)}76%,77%{transform:scaleY(.08)}}
+    @keyframes wag {from{transform:rotate(-5deg)}to{transform:rotate(13deg)}}
+    @keyframes jaw {0%,28%,67%,100%{transform:scaleY(1)}40%{transform:scaleY(1.1)}50%,54%{transform:scaleY(.56)}}
+    @keyframes pop {0%,42%,67%,100%{opacity:0}50%,55%{opacity:1}}
+    .paused{--motion:paused}
+    .gallop,.kick,.peel,.escape,.wing-up,.wing-down,.look,.squint,.tongue,.jaw,.pop{animation-play-state:var(--motion,running)}
+    @media (prefers-reduced-motion:reduce){svg:not(.playing){--motion:paused}}
+  </style>
+  <rect width="1260" height="360" rx="24" fill="#191931"/>
+  <g fill="#ffd355">
+    <use xlink:href="#star" transform="translate(52 102) scale(.7)"/>
+    <use xlink:href="#star" transform="translate(695 272) scale(.8)"/>
+  </g>
+  <use xlink:href="#star" fill="#70e8d1" transform="translate(712 61) scale(.65)"/>
+  <g transform="translate(107 59) skewX(-8) scale(.96 1)">
+    <use xlink:href="#type" y="10" fill="#1ab6b1"/>
+    <use xlink:href="#type" fill="#fff3d9"/>
+  </g>
+  <use xlink:href="#kana" stroke="#ffd355" transform="translate(505 52) rotate(-7)"/>
+  <text x="89" y="303" textLength="530" lengthAdjust="spacingAndGlyphs" font-family="Trebuchet MS, DejaVu Sans, sans-serif" font-size="33" font-weight="bold" fill="#fff3d9">A small video codec for games.</text>
+  <g id="mascot" transform="translate(630 0)">
+    <g fill="none" stroke="#59587c" stroke-width="7" stroke-linecap="round">
+      <path d="M471 170h101m-72 18h94m-52-36h28M487 307h50m12 0h16"/>
+    </g>
+    <use xlink:href="#star" fill="#ffd355" transform="translate(600 56) scale(.64)"/>
+    <g class="ink gallop">
+      <!-- Two of the drawings are still in the flipbook. -->
+      <g transform="translate(428 148) rotate(13)">
+        <g class="peel">
+          <g transform="translate(98 68) rotate(6)">
+            <use xlink:href="#sheet"/>
+            <g transform="scale(.84)"><use xlink:href="#chick"/><use xlink:href="#down"/></g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(373 162) rotate(-20)">
+        <g class="peel back">
+          <g transform="translate(133 -10)">
+            <use xlink:href="#sheet"/>
+            <g transform="scale(.84)"><use xlink:href="#chick"/><use xlink:href="#up"/></g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(179 57) rotate(9) skewX(-5)">
+        <g transform="translate(58 198)"><g class="kick"><use xlink:href="#boot"/></g></g>
+        <g transform="translate(220 200)"><g class="kick far"><use xlink:href="#boot" transform="scale(-1 1)"/></g></g>
+        <!-- Rounded back cover and page block. -->
+        <rect x="10" y="8" width="276" height="208" rx="22" fill="#169b9e"/>
+        <rect x="6" y="6" width="274" height="201" rx="18" fill="#fff3d9"/>
+        <path d="M269 24v155m6-144v134" stroke-width="3.5" stroke="#a8a0ce"/>
+        <path d="M32 200h210" stroke="#aaa3d3" stroke-width="4"/>
+        <rect width="266" height="194" rx="20" fill="#70e8d1"/>
+        <path d="M6 148Q19 182 74 182H228Q254 182 262 161V179Q260 190 245 190H23Q6 190 6 175Z" fill="#38c2b6" stroke="none"/>
+        <path d="M9 33V19Q9 8 22 8H233" stroke-width="5" stroke="#cbfff0"/>
+        <path stroke="#189b9c" stroke-width="4" stroke-dasharray="7 10" d="M15 36H257"/>
+        <path fill="#ffd355" stroke-width="4.5" d="M224 121l5 13 15 2-12 9 4 15-13-8-13 8 4-15-12-10 15-1Z"/>
+        <use xlink:href="#coil" x="30"/><use xlink:href="#coil" x="89"/>
+        <use xlink:href="#coil" x="148"/><use xlink:href="#coil" x="207"/>
+        <g transform="translate(62 80)">
+          <g class="squint">
+            <use xlink:href="#foldEye" transform="scale(.92)"/>
+            <use xlink:href="#foldEye" x="109" y="-4"/>
+          </g>
+        </g>
+        <path d="M36 50L78 65M149 52Q175 28 190 43" stroke-width="9"/>
+        <path d="M15 110l10 5m191-6 13-3" stroke="#fb635f" stroke-width="10"/>
+        <!-- Teeth are the zigzag edges of the paper. A bookmark for a tongue. -->
+        <g class="jaw">
+          <path fill="#241931" d="M20 132Q102 145 198 128Q189 191 115 193Q45 195 20 132Z"/>
+          <path fill="#fa605c" stroke="none" d="M78 184Q111 148 163 171Q137 197 78 184"/>
+          <path fill="#fff3d9" stroke-width="4" d="M28 134Q106 144 192 131L176 156 158 136 143 158 123 137 107 157 86 139 69 158 49 137 41 150Z"/>
+          <path fill="#fff3d9" stroke-width="4" d="M52 173L62 159 79 184 96 167 108 191Q77 191 52 173"/>
+          <g transform="translate(119 176)">
+            <g class="tongue">
+              <path fill="#fa605c" stroke-width="5.5" d="M0 4Q6-13 42-6C69 0 54 41 100 35L88 52 109 61Q61 76 46 41Q40 6 0 4Z"/>
+              <path d="M42 6Q52 11 54 23" stroke="#ffae79" stroke-width="5"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g class="escape">
+      <g transform="translate(61 168) rotate(-10)">
+        <path stroke="#ffd355" stroke-linecap="round" stroke-width="5" d="M49-9h22M56 5h9"/>
+        <use xlink:href="#chick"/>
+        <use class="wing-up" xlink:href="#up"/><use class="wing-down" xlink:href="#down"/>
+      </g>
+    </g>
+    <path class="pop" fill="none" stroke="#ffd355" stroke-width="7" stroke-linecap="round" d="M135 135l-8-23m26 17 4-19m-39 37-17-14"/>
+  </g>
+</svg>
