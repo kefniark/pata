@@ -1,9 +1,8 @@
 [![Pata パタッ — A small video codec for games.](branding/pata.svg)](site/README.md)
 
-**Pata** is a small, lossy video codec for games. Encode cutscenes and loops at build time.
-Play them in **Go, Zig, C, .NET or WebAssembly**.
+**Pata** is a small, lossy video codec for games. Use it for cutscenes,
+looping backgrounds and transparent sprites.
 
-- **Lightweight, portable decoders** for Pata and Paku fit in under 1,000 lines (video, audio, container).
 - **Lossless alpha** lets a shooting star pass behind the trees.
 - **[HTTP streaming](PLAYBACK.md#browser)** lets cutscenes start before the download finishes.
 - **Seek anywhere** by decoding at most 30 frames.
@@ -12,17 +11,27 @@ Play them in **Go, Zig, C, .NET or WebAssembly**.
 
 [![A mountain background plus a transparent shooting-star video plus foreground trees form the game scene.](branding/layers.svg)](GUIDE.md#transparency)
 
-**[Run the video demo](site/README.md)** · **[Get started](GUIDE.md)** · [Engine samples](samples/) · [Go API](GUIDE.md#playback-in-go) · [Go decoder guide](decoders/README.md) · [Decoders](site/decoders.md) · [File format](site/specification.md) · [Benchmarks](bench/overview/README.md) · [MIT license](LICENSE)
+**[Download Pata](https://github.com/kefniark/pata/releases)** · **[Run the video demo](site/README.md)** · **[Get started](GUIDE.md)**
 
-## Encode a cutscene
+[Engine samples](samples/) · [Go API](GUIDE.md#playback-in-go) · [Go decoder guide](decoders/README.md) · [Decoders](site/decoders.md) · [File format](site/specification.md) · [Benchmarks](bench/overview/README.md) · [MIT license](LICENSE)
 
-With Go 1.27.4 and FFmpeg, run this from the repository root to create `intro.pata`.
+## Why games?
 
-```sh
-GOEXPERIMENT=simd CGO_ENABLED=0 go run ./cmd/pata encode intro.mp4
-```
+A game has to keep drawing the scene and responding to input while video
+plays. Pata gives the engine control over when to show each frame. If the
+next frame is still decoding, the game can draw the previous one and keep
+running.
 
-The same `.pata` file works with all [decoders](site/decoders.md). The format is provisional. Only decode trusted assets.
+- **Simple decoder.** The [Zig implementation](decoders/zig/README.md) fits
+  video, Paku audio and file reading into fewer than 1,000 lines.
+- **One asset across platforms.** The same `.pata` file plays in Go, Zig,
+  C, .NET and WebAssembly. Our [Ebitengine and PixiJS samples](samples/)
+  use the same animated runner and soundtrack.
+- **Predictable memory use.** The decoder reuses a handful of frame buffers.
+  A longer cutscene needs no extra memory for decoded frames at the same
+  resolution.
+- **Control over CPU use.** The Go decoder can run on one worker or split
+  the work across up to four to get frames ready sooner.
 
 ## Where Pata fits
 

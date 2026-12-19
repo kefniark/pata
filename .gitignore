@@ -1,4 +1,5 @@
 /bench/runs/
+/dist/
 /pata
 /pata.exe
 /results.csv

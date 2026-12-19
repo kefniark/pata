@@ -5,6 +5,10 @@ zig = "0.17.1"
 python = "3.12.12"
 dotnet = "10.0.405"
 
+[settings]
+# Keep nested release builds on the pinned toolchains.
+activate_aggressive = true
+
 [env]
 CGO_ENABLED = "0"
 GOEXPERIMENT = "simd"
@@ -14,6 +18,11 @@ run = "go build ./cmd/pata"
 
 [tasks.test]
 run = "go test ./..."
+
+[tasks.release]
+description = "Test and package the CLI, C/C++, .NET and WebAssembly downloads in dist/"
+depends = ["test", "site:decoder"]
+run = "python scripts/release.py"
 
 [tasks.complexity]
 run = "go run ./bench/cmd/complexity"

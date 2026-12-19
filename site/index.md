@@ -14,7 +14,9 @@ Encode cutscenes, looping backgrounds and transparent effects at build time. Pla
 
 ## Quick start
 
-Build the command-line tool from the [Pata repository](https://github.com/kefniark/pata) with Go 1.27.4. The same file works with all [decoders](decoders.md).
+[Download the CLI](https://github.com/kefniark/pata/releases) for Linux, macOS or Windows and extract it. Choose `x64` for Intel or AMD and `arm64` for Apple silicon or other 64-bit Arm devices.
+
+To build from source, run these commands in the [Pata repository](https://github.com/kefniark/pata) with Go 1.27.4.
 
 ```sh
 export GOEXPERIMENT=simd CGO_ENABLED=0
@@ -23,7 +25,7 @@ go build ./cmd/pata
 
 ### Encode a cutscene
 
-Put FFmpeg on your PATH, then run the following command from the repository root. Use a source with a width divisible by 16 and an even height, up to 1920×1088.
+Put FFmpeg on your PATH, then run this command from the folder containing the CLI. Use a source with a width divisible by 16 and an even height, up to 1920×1088.
 
 ```sh
 ./pata encode intro.mp4

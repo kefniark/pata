@@ -7,7 +7,18 @@ Pata uses a single video format, PATA v1. The Go encoder writes indexed
 
 ## Quick start
 
-Build the CLI from the repository root with Go 1.27.4.
+[Download Pata](https://github.com/kefniark/pata/releases) for Linux, macOS or Windows.
+Choose `x64` for Intel or AMD and `arm64` for Apple silicon or other 64-bit Arm devices.
+
+| Download | How to use it |
+| --- | --- |
+| `pata-cli-<os>-<arch>.tar.gz` | Extract `pata` or `pata.exe` and run it from that folder. |
+| `pata-web.tar.gz` | Serve the JavaScript modules and all three Wasm files together. Import `Movie` from `movie.js` for [browser playback](PLAYBACK.md#browser). |
+| `pata.wasm` | Use the standalone video decoder for raw groups with your own Wasm host. |
+| `pata-c.tar.gz` | Include `pata.h` and `movie.h`. Link the single static library under `lib/<os>-<arch>/` for video, timing and audio. |
+| `pata-dotnet.tar.gz` | Reference `Pata.dll` and copy the library from `runtimes/<rid>/native/` beside it in your application output. |
+
+To build the CLI from source, run this from the repository root with Go 1.27.4.
 
 ```sh
 export GOEXPERIMENT=simd CGO_ENABLED=0
@@ -230,6 +241,9 @@ go run ./bench/cmd/complexity
 | [decoders](decoders/) | The [Zig port](decoders/zig/README.md), C interface, [.NET bindings](site/decoders.md#net), WebAssembly player and the 12 KiB entropy table shared with Go |
 | [bench](bench/README.md) | Samples, commands, measurements and [archived studies](bench/archive/README.md) |
 | [site](site/README.md) and [branding](branding/) | Website and artwork |
+
+Run `mise run release` to build all downloads and `SHA256SUMS` in `dist/`.
+The [release workflow](.github/workflows/release.yml) tests the packages and attaches them when you publish a GitHub release. A manual run keeps the downloads in GitHub Actions.
 
 ## Format status
 

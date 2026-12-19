@@ -2,6 +2,7 @@
 
 The [Go encoder](index.md#quick-start) writes [PATA v1 video](specification.md).
 Go, Zig, C, .NET and WebAssembly all play the same `.pata` file.
+[Download the decoders](https://github.com/kefniark/pata/releases) for C/C++, .NET or the browser. The [quick start](../GUIDE.md#quick-start) explains which files to use.
 
 ## Go
 
