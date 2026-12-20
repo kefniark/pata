@@ -51,10 +51,10 @@ Open `bench/runs/overview.html` to filter by clip, resolution, frame rate and wo
 
 ## Test the decoder
 
-Use the [CLI](index.md#quick-start) and the bundled demo to check a local decode. Vary `--workers` from 1 to 4 to check the output with different worker counts.
+Download the [CLI](index.md#quick-start) and [flight.pata](assets/flight.pata) to check a local decode. Vary `--workers` from 1 to 4 to check the output with different worker counts.
 
 ```sh
-./pata decode site/assets/flight.pata --workers 2 --rgba -o bench/runs/test.rgba
+pata decode flight.pata --workers 2 --rgba -o test.rgba
 ```
 
 For a full check, follow the [native and browser test instructions](../PLAYBACK.md#reproduce-the-checks). They cover frame order, audio, seeking and playback across group boundaries.

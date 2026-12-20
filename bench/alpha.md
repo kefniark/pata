@@ -1,6 +1,6 @@
 # Transparency diagnostics
 
-Run from the repository root with the [Go settings](../GUIDE.md#quick-start)
+Run from the repository root with the [Go settings](../GUIDE.md#playback-in-go)
 used for the codec.
 
 ```sh

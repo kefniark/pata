@@ -12,23 +12,18 @@ Choose `x64` for Intel or AMD and `arm64` for Apple silicon or other 64-bit Arm 
 
 | Download | How to use it |
 | --- | --- |
-| `pata-cli-<os>-<arch>.tar.gz` | Extract `pata` or `pata.exe` and run it from that folder. |
+| `pata-cli-<os>-<arch>.tar.gz` | Extract the archive and add the folder containing `pata` or `pata.exe` to your PATH. |
 | `pata-web.tar.gz` | Serve the JavaScript modules and all three Wasm files together. Import `Movie` from `movie.js` for [browser playback](PLAYBACK.md#browser). |
-| `pata.wasm` | Use the standalone video decoder for raw groups with your own Wasm host. |
+| `pata.wasm` | Decode raw video groups in your own Wasm host. Distribute `pata.wasm.LICENSE.txt` with the module. |
 | `pata-c.tar.gz` | Include `pata.h` and `movie.h`. Link the single static library under `lib/<os>-<arch>/` for video, timing and audio. |
 | `pata-dotnet.tar.gz` | Reference `Pata.dll` and copy the library from `runtimes/<rid>/native/` beside it in your application output. |
 
-To build the CLI from source, run this from the repository root with Go 1.27.4.
-
-```sh
-export GOEXPERIMENT=simd CGO_ENABLED=0
-go build ./cmd/pata
-```
+Run `pata --help` to check the installation. Keep the included license notices with any files you redistribute.
 
 For an export from your video editor, put `ffmpeg` on your PATH and run
 
 ```sh
-./pata encode intro.mp4
+pata encode intro.mp4
 ```
 
 This writes `intro.pata` beside the original. FFmpeg feeds decoded frames to
@@ -43,12 +38,12 @@ a silent clip, [pipe Y4M from FFmpeg](#pipe-from-ffmpeg).
 ## Command line
 
 ```sh
-./pata encode cutscene.mov -o assets/intro.pata
-./pata encode videos/ --output assets/
-./pata encode background.mov --no-audio
-./pata encode loop.yuv --size 320x180 --fps 60000/1001
-./pata decode intro.pata -o preview.yuv
-./pata decode intro.pata --audio -o soundtrack.s16le
+pata encode cutscene.mov -o assets/intro.pata
+pata encode videos/ --output assets/
+pata encode background.mov --no-audio
+pata encode loop.yuv --size 320x180 --fps 60000/1001
+pata decode intro.pata -o preview.yuv
+pata decode intro.pata --audio -o soundtrack.s16le
 ```
 
 - **With FFmpeg** the CLI reads MP4, MOV, WebM, MKV, AVI, M4V, MPG, MPEG and MXF.
@@ -60,7 +55,7 @@ a silent clip, [pipe Y4M from FFmpeg](#pipe-from-ffmpeg).
   or `--audio` to require it. Decode with `--audio` for stereo PCM16LE at 48 kHz.
 - **Directories** are scanned recursively and keep their folder structure.
   With `--size`, the CLI selects `.yuv` and `.rgba` files. Use `--force` to replace
-  existing outputs. Run `./pata --help` for all options.
+  existing outputs. Run `pata --help` for all options.
 
 ### Pipe from FFmpeg
 
@@ -69,13 +64,13 @@ dimensions through the pipe. Pata can start encoding before the clip ends. Use p
 an even height, up to 1920×1088.
 
 ```sh
-ffmpeg -i scene.mp4 -pix_fmt yuv420p -f yuv4mpegpipe - | ./pata encode - -o scene.pata
+ffmpeg -i scene.mp4 -pix_fmt yuv420p -f yuv4mpegpipe - | pata encode - -o scene.pata
 ```
 
 For example, to turn a 16:9 capture into a 720p clip at 30 fps, run
 
 ```sh
-ffmpeg -i capture.mov -vf "scale=1280:720,fps=30" -pix_fmt yuv420p -f yuv4mpegpipe - | ./pata encode - -o capture.pata
+ffmpeg -i capture.mov -vf "scale=1280:720,fps=30" -pix_fmt yuv420p -f yuv4mpegpipe - | pata encode - -o capture.pata
 ```
 
 With stdin and no `-o`, Pata writes the indexed file to stdout after EOF. In Bash
@@ -85,19 +80,27 @@ Pata detect that failure before publishing the file.
 
 ### Try the bundled clip offline
 
+Run these commands from the repository root. The [sample videos](bench/README.md#media-attribution) have their own licenses. Keep each clip’s [notice](bench/notices/) and the description of changes with redistributed copies.
+
 ```sh
-./pata encode bench/samples/Johnny_1280x720_60.y4m.gz -o bench/runs/intro.pata
-./pata decode bench/runs/intro.pata --workers 4 -o bench/runs/preview.yuv
+pata encode bench/samples/Johnny_1280x720_60.y4m.gz -o intro.pata
+pata decode intro.pata --workers 4 -o preview.yuv
 ```
 
 To watch the 48-frame sample with FFplay, supply the dimensions and
 frame rate because raw YUV has no header.
 
 ```sh
-ffplay -f rawvideo -pixel_format yuv420p -video_size 320x180 -framerate 60 bench/runs/preview.yuv
+ffplay -f rawvideo -pixel_format yuv420p -video_size 320x180 -framerate 60 preview.yuv
 ```
 
 ## Playback in Go
+
+For Go development and the benchmarks, use Go 1.27.4 with these settings.
+
+```sh
+export GOEXPERIMENT=simd CGO_ENABLED=0
+```
 
 Import `github.com/kefniark/pata` for the Go codec, indexed files and playback.
 The Go module uses [Paku](https://github.com/kefniark/paku) for soundtrack support.
@@ -166,10 +169,10 @@ BT.601 and weights each 2×2 chroma sample by opacity so the RGB under a
 fully transparent pixel cannot tint its neighbors.
 
 ```sh
-./pata encode sparks.mov
-./pata encode glow.rgba --size 1280x720
-./pata decode glow.pata --rgba -o preview.rgba
-ffmpeg -i glow.mov -pix_fmt rgba -f rawvideo - | ./pata encode - --rgba --size 1280x720 -o effect.pata
+pata encode sparks.mov
+pata encode glow.rgba --size 1280x720
+pata decode glow.pata --rgba -o preview.rgba
+ffmpeg -i glow.mov -pix_fmt rgba -f rawvideo - | pata encode - --rgba --size 1280x720 -o effect.pata
 ```
 
 For direct imports, the CLI detects alpha exposed by FFmpeg and reopens

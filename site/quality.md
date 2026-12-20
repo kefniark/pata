@@ -30,11 +30,11 @@ The [alpha tests](../bench/alpha.md) checked six synthetic effects at three reso
 
 ### Check a game effect
 
-Export straight RGBA, then decode with `--rgba` to retain the mask. Compare the effect over both light and dark backgrounds. Toggle the checkerboard in the [live demo](index.md) for an example.
+Use the [prebuilt CLI](index.md#quick-start) to encode straight RGBA, then decode with `--rgba` to retain the mask. Compare the effect over both light and dark backgrounds. Toggle the checkerboard in the [live demo](index.md) for an example.
 
 ```sh
-./pata encode glow.rgba --size 1280x720
-./pata decode glow.pata --rgba -o preview.rgba
+pata encode glow.rgba --size 1280x720
+pata decode glow.pata --rgba -o preview.rgba
 ```
 
 For Ebitengine, use [Frame.PremultipliedRGBA](../rgba.go) before uploading to a texture. Use `StraightRGBA` for export. Both helpers assume limited-range BT.601 color.

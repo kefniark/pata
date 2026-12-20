@@ -5,17 +5,16 @@ Paku soundtrack. The CLI includes the first audio track automatically.
 Silent files store zero audio bytes in every entry. This is an experimental
 format for trusted game assets.
 
-## Build and encode
+## Encode with the CLI
 
+[Download the prebuilt CLI](GUIDE.md#quick-start) and put `pata` and FFmpeg on your PATH.
 Encode once for Go, Zig, C, [.NET](site/decoders.md#net) and WebAssembly.
 
 ```sh
-export GOEXPERIMENT=simd CGO_ENABLED=0
-go build ./cmd/pata
-./pata encode intro.mp4
-./pata encode background.mp4 --no-audio
-./pata decode intro.pata -o preview.yuv
-./pata decode intro.pata --audio -o preview.s16le
+pata encode intro.mp4
+pata encode background.mp4 --no-audio
+pata decode intro.pata -o preview.yuv
+pata decode intro.pata --audio -o preview.s16le
 ```
 
 FFmpeg selects the first moving video and first audio track. Use
@@ -48,14 +47,9 @@ position during any silence inserted by the player.
 
 ## Browser
 
-Build the [Zig player](decoders/zig/README.md) including file and audio support.
-
-```sh
-sh decoders/zig/build.sh
-```
-
-Serve `movie.js`, `file.js`, `movie.wasm` and the [video player files](decoders/zig/README.md#build)
-from `bench/runs/zig/`. Include both MIT license notices. Use a browser with
+Extract [`pata-web.tar.gz`](https://github.com/kefniark/pata/releases) and serve the
+JavaScript modules and Wasm files from one directory. Include both MIT
+license notices. Use a browser with
 transferable readable streams and Web Audio. The player also accepts an
 immutable resident `ArrayBuffer`. For short clips like the demo,
 `Movie.open(audio, await fetch("flight.pata"), { loop: true })` can start decoding the
@@ -154,7 +148,9 @@ return m.Finish(output)
 
 ## Native Zig and C
 
-Link `libpatm.a` with `libpata.a`. The [movie header](decoders/zig/movie.h)
+For [`pata-c.tar.gz`](https://github.com/kefniark/pata/releases), link the single library
+under `lib/<os>-<arch>/`. For a [source build](decoders/zig/README.md#build),
+link `libpatm.a` with `libpata.a`. The [movie header](decoders/zig/movie.h)
 exposes the same functions used by WebAssembly. Read 16 bytes, call
 `patm_index_size`, then read and validate that entire prefix with `patm_size`.
 Check the returned total against the file size. Retain the prefix.

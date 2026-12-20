@@ -1,6 +1,6 @@
 # Zig decoder for PATA v1
 
-Use the [Go encoder](../../GUIDE.md#quick-start) to prepare PATA v1 clips. The [native C ABI](pata.h) is synchronous. The [browser player](web/player.js) uses the same decoder in a dedicated Worker and queues two display frames by default.
+Use the [prebuilt Pata CLI](../../GUIDE.md#quick-start) to prepare PATA v1 clips. The [native C ABI](pata.h) is synchronous. The [browser player](web/player.js) uses the same decoder in a dedicated Worker and queues two display frames by default.
 
 Use [Movie](../../PLAYBACK.md#browser) for timed `.pata` playback and seeking with or without Paku audio. Native applications use [movie.h](movie.h) to locate groups before passing them to [pata.h](pata.h).
 
@@ -10,8 +10,6 @@ From the repository root with Zig 0.17.1, Python 3 and the Go SIMD toolchain, ru
 
 ```sh
 sh decoders/zig/build.sh
-GOEXPERIMENT=simd CGO_ENABLED=0 go build ./cmd/pata
-./pata encode scene.mp4 -o scene.pata
 ```
 
 The build writes native libraries, headers, browser modules and Wasm binaries under `bench/runs/zig/`. Serve `movie.js`, `file.js`, `movie.wasm`, `player.js`, `decode.js`, `decoder.js`, `band.js`, `pata.wasm` and `shared.wasm` together. Use a JavaScript MIME type for the modules and `application/wasm` for Wasm.

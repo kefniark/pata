@@ -4,7 +4,7 @@ import gzip
 import hashlib
 import os
 from pathlib import Path
-from subprocess import run
+from subprocess import check_output, run
 import sys
 import tarfile
 from tempfile import TemporaryDirectory
@@ -34,6 +34,7 @@ def archive(output, files):
 
 
 def build(work):
+    go_license = Path(check_output(["go", "env", "GOROOT"], text=True).strip()) / "LICENSE"
     native = {f"include/{name}": ZIG / name for name in ("pata.h", "movie.h")}
     dotnet = {"Pata.dll": Path("decoders/csharp/bin/Release/netstandard2.1/Pata.dll")}
     runtimes = []
@@ -47,7 +48,7 @@ def build(work):
                 env=dict(os.environ, GOOS=goos, GOARCH=goarch, CGO_ENABLED="0"),
                 check=True,
             )
-            archive(work / f"pata-cli-{target}.tar.gz", {binary: work / binary})
+            archive(work / f"pata-cli-{target}.tar.gz", {binary: work / binary, "GO-LICENSE": go_license})
 
             # Both headers link against one library, including Paku audio.
             lib = "pata.lib" if system == "windows" else "libpata.a"
@@ -76,9 +77,11 @@ def build(work):
         web[name] = ZIG / name
     archive(work / "pata-web.tar.gz", web)
 
+    notice = work / "pata.wasm.LICENSE.txt"
+    notice.write_bytes(Path("LICENSE").read_bytes())
     DIST.mkdir(exist_ok=True)
     hashes = []
-    for asset in sorted(work.glob("*.tar.gz")) + [ZIG / "pata.wasm"]:
+    for asset in sorted(work.glob("*.tar.gz")) + [ZIG / "pata.wasm", notice]:
         data = asset.read_bytes()
         (DIST / asset.name).write_bytes(data)
         hashes.append(f"{hashlib.sha256(data).hexdigest()}  {asset.name}\n")

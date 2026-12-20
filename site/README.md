@@ -19,11 +19,10 @@ The [Pages workflow](../.github/workflows/pages.yml) builds on pushes to main or
 
 ## Regenerating the demo
 
-The build includes [flight.pata](assets/flight.pata) as a ready-to-play Pata movie. To regenerate it after changing the [mascot](../branding/pata.svg) or [music](music.cjs), put FFmpeg on your PATH. Set `CHROMIUM` to a recent Chromium executable and `PLAYWRIGHT_CORE` to the absolute path of a playwright-core installation, as in the [browser tests](../bench/hd/zig/README.md).
+The build includes [flight.pata](assets/flight.pata) as a ready-to-play Pata movie. To regenerate it after changing the [mascot](../branding/pata.svg) or [music](music.cjs), put the [prebuilt Pata CLI](../GUIDE.md#quick-start) and FFmpeg on your PATH. Set `CHROMIUM` to a recent Chromium executable and `PLAYWRIGHT_CORE` to the absolute path of a playwright-core installation, as in the [browser tests](../bench/hd/zig/README.md).
 
 ```sh
-mise exec -- go build ./cmd/pata
-mise exec -- node site/demo.cjs ./pata
+node site/demo.cjs pata
 ```
 
 This overwrites the ten-second clip. The renderer combines 240 transparent 640×400 frames at 24 fps with four bars of stereo music at 96 BPM. FFmpeg creates a temporary lossless MOV, then Pata encodes the video and Paku soundtrack. If you change dimensions or duration, update [home.html](home.html) and the demo instructions too.

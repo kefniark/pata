@@ -24,7 +24,7 @@ Each timing replay repeats the same source frames. For example, a 720p row in th
 
 ## Run
 
-Use the Go environment in the [Pata guide](../GUIDE.md#quick-start). Run from the repository root.
+Use the Go environment in the [Pata guide](../GUIDE.md#playback-in-go). Run from the repository root.
 
 ```sh
 go run ./bench > results.csv

@@ -34,7 +34,7 @@ Use elapsed time in [48 kHz ticks](specification.md#timing-and-sound) for silent
 
 The [C# bindings](../decoders/csharp/Pata.cs) target .NET Standard 2.1. They call the same Zig library for video, timing and Paku audio through P/Invoke.
 
-From the repository root, run `mise run build:csharp` and reference [Pata.csproj](../decoders/csharp/Pata.csproj) from your application. The project copies the native library and both license notices into the output directory.
+Extract [`pata-dotnet.tar.gz`](https://github.com/kefniark/pata/releases) and reference `Pata.dll` in your application. Copy the matching native library from `runtimes/<rid>/native/` beside `Pata.dll` in your output directory. Choose `win`, `linux` or `osx` followed by `-x64` or `-arm64`. Keep both license notices.
 
 ```csharp
 var clip = Pata.Clip.Open(System.IO.File.ReadAllBytes("intro.pata"));
@@ -50,18 +50,11 @@ Keep the input bytes unchanged. Use `video.Seek(frame)` to jump or loop. For dir
 
 If `clip.HasAudio` is true, `clip.AudioAt(0)` opens a 48 kHz stereo cursor. Its `Read(shortBuffer)` returns the number of interleaved PCM16 values. Decode ahead of the mixer and use `clip.FrameAt(sample)` with the audible stereo pair position.
 
-Run `mise run test:csharp` to check playback. To build for another platform, run `mise run build:native -- win-x64`, then pass `-p:PataRuntime=win-x64` to `dotnet publish`. The [native build](../decoders/zig/native.py) accepts `win`, `linux` and `osx` with `-x64` or `-arm64`.
-
 ## Zig and C
 
-Run the following from the repository root with Zig 0.17.1, Python 3 and Go installed. This builds the native libraries and browser player together.
+Extract [`pata-c.tar.gz`](https://github.com/kefniark/pata/releases), add `include/` to your header search path and link the library for your target. For example, on Linux x64, run `cc game.c -Iinclude lib/linux-x64/libpata.a -o game`. This library includes both Pata video and Paku audio.
 
-```sh
-export GOEXPERIMENT=simd CGO_ENABLED=0
-sh decoders/zig/build.sh
-```
-
-Link `libpatm.a` and `libpata.a` from `bench/runs/zig/`. Read the index with [movie.h](../decoders/zig/movie.h) and pass a complete group to [pata_open](../decoders/zig/pata.h). Call `pata_next` once per picture, then read the planes with `pata_plane` before advancing.
+Read the index with [movie.h](../decoders/zig/movie.h) and pass a complete group to [pata_open](../decoders/zig/pata.h). Call `pata_next` once per picture, then read the planes with `pata_plane` before advancing.
 
 See the [native example](../bench/hd/zig/movie.c) for storage, audio and seek handling.
 
@@ -69,7 +62,7 @@ Browse the [Pata source](../decoders/zig/) and [Paku source](https://github.com/
 
 ## Browser
 
-Serve the [JavaScript modules and Wasm files](../decoders/zig/README.md#build) from the same directory, including both license notices. For a silent movie, pass `null` for the audio context. Supply your own synchronous `uploadPlanes` function to draw each frame.
+Extract [`pata-web.tar.gz`](https://github.com/kefniark/pata/releases). Serve the [JavaScript modules and Wasm files](../decoders/zig/README.md#build) from the same directory, including both license notices. For a silent movie, pass `null` for the audio context. Supply your own synchronous `uploadPlanes` function to draw each frame.
 
 ```js
 import { Movie } from './movie.js'

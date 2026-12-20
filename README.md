@@ -1,4 +1,4 @@
-[![Pata パタッ — A small video codec for games.](branding/pata.svg)](site/README.md)
+[![Pata パタッ — A small video codec for games.](branding/pata.svg)](https://kefniark.github.io/pata/)
 
 **Pata** is a small, lossy video codec for games. Use it for cutscenes,
 looping backgrounds and transparent sprites.
@@ -11,7 +11,7 @@ looping backgrounds and transparent sprites.
 
 [![A mountain background plus a transparent shooting-star video plus foreground trees form the game scene.](branding/layers.svg)](GUIDE.md#transparency)
 
-**[Download Pata](https://github.com/kefniark/pata/releases)** · **[Run the video demo](site/README.md)** · **[Get started](GUIDE.md)**
+**[Download the Pata CLI](https://github.com/kefniark/pata/releases)** · **[Run the video demo](https://kefniark.github.io/pata/)** · **[Get started](GUIDE.md)**
 
 [Engine samples](samples/) · [Go API](GUIDE.md#playback-in-go) · [Go decoder guide](decoders/README.md) · [Decoders](site/decoders.md) · [File format](site/specification.md) · [Benchmarks](bench/overview/README.md) · [MIT license](LICENSE)
 

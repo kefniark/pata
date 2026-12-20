@@ -9,6 +9,11 @@ for package in cli-linux-x64 c dotnet web; do
     tar -xzf "dist/pata-$package.tar.gz" -C "$work/$package"
 done
 
+cmp LICENSE dist/pata.wasm.LICENSE.txt
+cmp LICENSE "$work/cli-linux-x64/LICENSE"
+cmp bench/runs/zig/PAKU-LICENSE "$work/cli-linux-x64/PAKU-LICENSE"
+cmp "$(go env GOROOT)/LICENSE" "$work/cli-linux-x64/GO-LICENSE"
+
 clip=site/assets/flight.pata
 "$work/cli-linux-x64/pata" decode "$clip" --audio -o "$work/music.s16le"
 test "$(wc -c < "$work/music.s16le")" -eq 1920000

@@ -136,6 +136,10 @@ for (const [id, name, file] of pages) {
       }
       if (token.type !== 'link' || /^(https?:|#)/.test(token.href)) return
       const [path, hash] = token.href.split('#')
+      if (path === 'assets/flight.pata') {
+        token.href = root + assets + 'flight.pata'
+        return
+      }
       const target = relative('.', join(dirname(file), path)).replaceAll('\\', '/')
       const page = pages.find(([, , source]) => target === source)
       if (page) token.href = url(page[0]) + (hash ? '#' + hash : '')
