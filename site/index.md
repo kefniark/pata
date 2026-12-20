@@ -63,4 +63,4 @@ Pata is experimental. Keep your source files so you can re-encode them when the 
 
 Pata combines established video techniques. Motion compensation reuses parts of nearby frames, an 8×8 transform represents the differences, and rANS packs the result into fewer bits.
 
-Pata is [MIT licensed](https://github.com/kefniark/pata/blob/main/LICENSE). You can modify the decoder and ship it in commercial games without paying royalties to the project. Keep the copyright and license notices with your copy. The MIT license doesn’t cover third-party patent rights.
+You’re free to copy, modify and use Pata in commercial projects. Keep the [MIT license and copyright notice](https://github.com/kefniark/pata/blob/main/LICENSE) with the code. To the best of our knowledge, Pata is patent-free.
